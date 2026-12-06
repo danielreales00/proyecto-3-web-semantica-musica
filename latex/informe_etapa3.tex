@@ -37,7 +37,7 @@
 
 En las etapas anteriores se construyó una ontología musical y se poblaron sus clases con grabaciones, artistas, obras y lanzamientos. Esta entrega utiliza ese conocimiento para recomendar canciones relacionadas con los gustos que expresa un usuario. El problema consiste en aprovechar las conexiones del catálogo para seleccionar canciones y justificar su recomendación.
 
-La solución combina la estructura del grafo con opiniones sobre la música. Primero, PageRank identifica canciones conectadas con los artistas o grabaciones elegidos por el usuario. Después, las reseñas aportan información para ordenar los candidatos y explicar los resultados. La figura 1 presenta los componentes de este proceso.
+La solución combina la estructura del grafo con opiniones sobre la música. Primero, PageRank identifica canciones conectadas con los artistas o grabaciones elegidos por el usuario. Después, las reseñas publicadas por usuarios de CritiqueBrainz aportan opiniones para ordenar y explicar los resultados. La figura 1 resume el proceso.
 
 
 \input{figures/arquitectura.tex}
@@ -97,52 +97,44 @@ Las canciones sin reseñas siguen disponibles para la recomendación mediante su
 
 \section{Personalized PageRank}
 
-\input{figures/ontologia_grafo.tex}
+Se eligió PageRank personalizado porque permite recomendar a partir de conexiones indirectas y orientar la búsqueda hacia las preferencias de cada consulta [1]. Nuestro grafo contiene caminos entre grabaciones, artistas, obras, géneros y lanzamientos. El algoritmo puede combinar esos caminos sin requerir un historial de escucha ni ejemplos de recomendaciones aceptadas, datos que este proyecto no tiene.
 
-La proyección reúne los vínculos musicales de la tabla. Conserva las conexiones con obras y compositores y simplifica los caminos de créditos, géneros y lanzamientos. El esquema y la procedencia quedan fuera del cálculo, aunque permanecen en Neo4j.
-
+El cálculo parte de las canciones o artistas elegidos como nodos semilla y distribuye puntaje entre sus vecinos. En cada paso, el peso de una relación determina qué proporción recibe el vecino respecto de las demás conexiones del nodo. Los recorridos admiten ambos sentidos, por lo que una grabación puede conducir a su artista y, desde él, a otras grabaciones. El retorno a las semillas, con probabilidad 0,15, mantiene la búsqueda vinculada con la consulta.
 
 \begin{tabularx}{\textwidth}{@{}p{3cm}Yp{1.2cm}@{}}\toprule
+\textbf{Relación} & \textbf{Conexión musical} & \textbf{Peso}\\\midrule
+R\_ARTIST & Grabación y artista & 2,0\\
+R\_WORK & Grabación y obra interpretada & 2,0\\
+R\_COMPOSER & Obra y compositor & 1,5\\
+R\_GROUP & Grabación y grupo de lanzamientos & 1,0\\
+R\_GENRE & Entidad musical y género asignado & 0,5\\\bottomrule
+\end{tabularx}
 
-\textbf{Relación} & \textbf{Origen semántico} & \textbf{Peso}\\\midrule
+Los pesos expresan la cercanía musical que se desea priorizar. Compartir artista u obra recibe 2,0 porque conecta interpretaciones o participantes concretos. El compositor recibe 1,5 para relacionar obras distintas de un mismo autor. La pertenencia editorial recibe 1,0, pues un grupo puede reunir canciones diversas. El género recibe 0,5 porque abarca repertorios amplios. Esta jerarquía es una decisión de diseño, no una escala validada con usuarios.
 
-R\_ARTIST & Crédito explícito o artista suministrado & 2,0\\
-
-R\_WORK & La grabación interpreta una obra & 2,0\\
-
-R\_COMPOSER & El artista compuso una obra & 1,5\\
-
-R\_GROUP & La grabación aparece en una edición del grupo & 1,0\\
-
-R\_GENRE & Asignación de género en su vocabulario & 0,5\\
-
-\bottomrule\end{tabularx}\par
-
-La proyección contiene 99.965 identidades de grabación y 289.074 relaciones derivadas, que GDS recorre en ambos sentidos. Las referencias con un mismo MBID aceptado se reúnen en una identidad y las demás conservan su \term{track\_id}. Asimismo, las ediciones de un grupo de lanzamientos se reducen a una sola conexión para evitar que las reediciones aumenten su peso.
-
-
-PageRank parte de las canciones o artistas seleccionados como nodos semilla [1]. Se ejecuta con un factor de amortiguación de 0,85, un máximo de 50 iteraciones, una tolerancia de $10^{-6}$ y concurrencia de 1. El resultado permite escoger hasta 100 grabaciones candidatas y excluir las grabaciones usadas como semillas. Los pesos asignan mayor importancia a las obras y los participantes que a los géneros, que agrupan repertorios más amplios.
-
+La proyección conserva 99.965 identidades de grabación y 289.074 relaciones derivadas, con créditos simplificados como muestra la figura 2. Se usa amortiguación de 0,85, hasta 50 iteraciones, tolerancia de $10^{-6}$ y concurrencia de 1. Tras excluir las semillas, se seleccionan hasta 100 grabaciones con los mayores puntajes. Estas constituyen los candidatos para el ranking.
 
 \section{Puntaje final y Top-K}
 
-El puntaje final combina la relación musical con la información de las reseñas. $G$ es el valor de PageRank dividido por el máximo entre los candidatos. $T$ es el mejor valor BM25 de la canción dividido por el máximo observado, o cero si no hay coincidencias. $A$ corresponde a la calificación media recuperada, normalizada como $(\mathrm{media}-1)/4$, con valor 0,5 cuando falta una calificación.
+El ranking incorpora las reseñas porque una conexión musical no informa por sí sola sobre los aspectos que interesan al usuario. Para combinar las señales se normalizan PageRank ($G$) y el mejor BM25 de cada candidato ($T$) dividiéndolos por sus máximos entre candidatos. Si no hay coincidencias textuales, $T=0$. La calificación media recuperada se transforma en $A=(\mathrm{media}-1)/4$, con valor 0,5 cuando falta.
 
 \textbf{$U = 0{,}75T + 0{,}25A$}\par
 \textbf{$S = 0{,}80G + 0{,}20U$} para canciones con reseñas. En las demás, \textbf{$S = G$}.
 
+El reparto 80/20 mantiene las relaciones musicales como criterio principal y limita la influencia de reseñas cuya cobertura es desigual. Dentro de esa contribución, el reparto 75/25 prioriza la coincidencia con la consulta sobre la valoración del reseñador. BM25 mide pertinencia temática, por lo que una coincidencia también puede corresponder a una crítica negativa. Los pesos se fijaron como punto de partida y no se optimizaron con evaluaciones de usuarios.
 
-La lista se ordena por $S$ de mayor a menor y devuelve entre 1 y 20 canciones. En caso de empate, se usa el orden ascendente de las URI. El peso de 0,80 mantiene al grafo como criterio principal y el de 0,20 limita la influencia de las reseñas, cuya cobertura es reducida. BM25 mide coincidencias temáticas y la calificación expresa la opinión del reseñador. Estos pesos no se ajustaron mediante una evaluación de preferencias.
-
+La ausencia de reseñas conserva el puntaje del grafo para no descartar canciones por falta de texto. Finalmente, se ordena por $S$ descendente y por URI ascendente en los empates, y se devuelven entre 1 y 20 resultados. Estos puntajes sirven para ordenar candidatos y no representan probabilidades de que una canción guste.
 
 \newpage
+
+\input{figures/ontologia_grafo.tex}
 
 \section{Sistema de recomendación y RAG}
 
 La interfaz permite configurar y consultar una recomendación. El usuario busca canciones o artistas, selecciona hasta cinco preferencias y elige cuántos resultados quiere recibir. Al enviar la consulta, el sistema calcula los candidatos y su orden. Cada resultado muestra la canción, el artista, las conexiones musicales y las reseñas que contribuyeron a su puntaje.
 
 
-\begin{center}\includegraphics[width=.95\textwidth,height=9cm,keepaspectratio]{../evidence/interface_desktop.png}\par\small Interfaz local para seleccionar preferencias y solicitar recomendaciones.\end{center}
+\begin{center}\includegraphics[width=.95\textwidth,height=5cm,keepaspectratio]{../evidence/interface_desktop.png}\par\small Interfaz local para seleccionar preferencias y solicitar recomendaciones.\end{center}
 
 La explicación de una canción se genera cuando el usuario la solicita. A través de Responses API, GPT-6 Luna recibe el resultado, hasta dos conexiones del grafo y hasta dos pasajes recuperados. La preferencia textual se incluye solo cuando existe una coincidencia con las reseñas. Con estos datos, el modelo redacta una respuesta breve en español y devuelve las citas en un objeto JSON. Este uso de reseñas recuperadas toma como referencia el trabajo de Cheng et al. [2].
 

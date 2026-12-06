@@ -35,15 +35,17 @@
 
 \section{Arquitectura e importación}
 
-El sistema recomienda canciones a partir de las preferencias del usuario. Para ello, recibe entre una y cinco canciones o artistas y busca grabaciones relacionadas en el grafo de Neo4j. Después combina los resultados de PageRank con información de reseñas para ordenar las recomendaciones. La interfaz muestra la lista y permite solicitar una explicación de cada resultado.
+En las etapas anteriores se construyó una ontología musical y se poblaron sus clases con grabaciones, artistas, obras y lanzamientos. Esta entrega utiliza ese conocimiento para recomendar canciones relacionadas con los gustos que expresa un usuario. El problema consiste en aprovechar las conexiones del catálogo para seleccionar canciones y justificar su recomendación.
+
+La solución combina la estructura del grafo con opiniones sobre la música. Primero, PageRank identifica canciones conectadas con los artistas o grabaciones elegidos por el usuario. Después, las reseñas aportan información para ordenar los candidatos y explicar los resultados. La figura 1 presenta los componentes de este proceso.
 
 
 \input{figures/arquitectura.tex}
 
-La importación partió de los 167 archivos de la etapa 2, cuyos tamaños y huellas SHA-256 se verificaron antes de la carga. El paquete contenía 466 triples de esquema y 8.128.035 triples de instancias, incluidas las repeticiones. Al eliminar esas repeticiones, la etapa 2 había registrado 7.606.648 triples distintos de instancias.
+La ontología y las instancias de la etapa 2 se cargaron en Neo4j 5.26.32 Community con neosemantics 5.26.0. Se conservaron las URI, los valores múltiples y los idiomas de las etiquetas. Los axiomas OWL también se almacenaron, aunque Neo4j no los aplica para inferir nuevas relaciones.
 
 
-El grafo se almacenó en Neo4j 5.26.32 Community mediante neosemantics 5.26.0. La carga conservó las URI, los valores múltiples y los idiomas de las etiquetas. También almacenó los axiomas OWL como datos, aunque Neo4j no los aplica para inferir nuevas relaciones. GDS 2.13.2 ejecuta el algoritmo de recomendación sobre una proyección de este grafo.
+El algoritmo trabaja sobre una proyección, es decir, un grafo en memoria que selecciona los nodos y las relaciones necesarios para el cálculo. Esta proyección conserva las conexiones musicales y simplifica caminos como el que une una grabación con un artista mediante un crédito. Así, PageRank calcula afinidad a partir de vínculos musicales sin recorrer los nodos del esquema o de procedencia. GDS 2.13.2 ejecuta el cálculo y el grafo original permanece disponible para consultar el detalle de cada relación.
 
 
 \subsection*{Verificación del dominio}
@@ -53,9 +55,13 @@ Las consultas de verificación reprodujeron los conteos de las 19 clases de la e
 
 \newpage
 
-\section{Integración de reseñas}
+\section{Opiniones de usuarios y reseñas}
 
-Las reseñas se obtuvieron de CritiqueBrainz mediante consultas de grabaciones y grupos de lanzamientos. Se solicitaron registros con texto en páginas de 50 resultados y se eliminaron los identificadores repetidos entre páginas. Para reproducir la consulta, se guardaron las respuestas originales, sus fechas, sus URL y sus huellas SHA-256. La siguiente tabla describe los registros únicos de esa captura, cuya paginación no permite asegurar que se recuperaran todas las reseñas del servicio.
+El grafo describe cómo se relacionan las canciones, pero esas conexiones no indican qué opinan las personas sobre ellas. Por eso se incorporan reseñas como fuente de valoraciones y comentarios musicales. Su texto permite buscar aspectos mencionados por el usuario y sus calificaciones aportan una señal adicional al ranking. Estas opiniones pertenecen a los reseñadores y no sustituyen las preferencias de quien solicita la recomendación.
+
+Las reseñas cumplen además una función en la explicación de los resultados. El componente RAG recupera pasajes relacionados con cada canción para que el generador pueda citar una opinión concreta. De este modo, la explicación combina la conexión musical encontrada en el grafo con comentarios cuyo autor y fuente se pueden consultar.
+
+Se eligió CritiqueBrainz porque publica reseñas asociadas a identificadores de MusicBrainz, los mismos que vinculan las entidades del catálogo. Se consultaron grabaciones y grupos de lanzamientos y se eliminaron los registros repetidos entre páginas. La tabla resume las reseñas únicas recuperadas y sus correspondencias. La paginación presentó repeticiones, por lo que estos conteos describen la captura obtenida y no un inventario completo del servicio.
 
 
 \begin{tabularx}{\textwidth}{@{}YYYY@{}}\toprule
@@ -138,7 +144,7 @@ La interfaz permite configurar y consultar una recomendación. El usuario busca 
 
 \begin{center}\includegraphics[width=.95\textwidth,height=9cm,keepaspectratio]{../evidence/interface_desktop.png}\par\small Interfaz local para seleccionar preferencias y solicitar recomendaciones.\end{center}
 
-La explicación de una canción se genera cuando el usuario la solicita. A través de Responses API, GPT-4.1 mini recibe el resultado, hasta dos conexiones del grafo y hasta dos pasajes recuperados. La preferencia textual se incluye solo cuando existe una coincidencia con las reseñas. Con estos datos, el modelo redacta una respuesta breve en español y devuelve las citas en un objeto JSON. Este uso de reseñas recuperadas toma como referencia el trabajo de Cheng et al. [2].
+La explicación de una canción se genera cuando el usuario la solicita. A través de Responses API, GPT-6 Luna recibe el resultado, hasta dos conexiones del grafo y hasta dos pasajes recuperados. La preferencia textual se incluye solo cuando existe una coincidencia con las reseñas. Con estos datos, el modelo redacta una respuesta breve en español y devuelve las citas en un objeto JSON. Este uso de reseñas recuperadas toma como referencia el trabajo de Cheng et al. [2].
 
 
 Las instrucciones del generador delimitan lo que puede afirmar la explicación. Exigen atribuir las opiniones a sus autores, distinguir las reseñas de álbum de las de grabación y usar únicamente la información proporcionada. Además, aclaran que una conexión visible no explica por sí sola todo el puntaje de PageRank [3]. El sistema comprueba que las citas pertenezcan a los pasajes recuperados, aunque la corrección de cada afirmación requiere revisar el texto generado.

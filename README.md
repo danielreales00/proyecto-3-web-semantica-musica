@@ -58,7 +58,7 @@ Para detener, usa Ctrl+C en la interfaz y `docker compose stop`. No borres el vo
 
 ## Generación de explicaciones
 
-Configura una clave propia en el archivo local ignorado `.env.local`, variable `OPENAI_API_KEY`, o en el entorno del servidor. Nunca la agregues al repositorio. El modelo predeterminado es `gpt-4.1-mini`, configurable mediante `OPENAI_MODEL`. Las solicitudes usan Responses API con `store=false` y un máximo de 500 tokens de salida. Generar explicaciones requiere acceso y saldo API; búsqueda, ranking, conexiones y reseñas funcionan sin ese servicio.
+Configura una clave propia en el archivo local ignorado `.env.local`, variable `OPENAI_API_KEY`, o en el entorno del servidor. Nunca la agregues al repositorio. El modelo predeterminado es `gpt-6-luna`, configurable mediante `OPENAI_MODEL`. Las solicitudes usan Responses API con `store=false` y un máximo de 500 tokens de salida. Generar explicaciones requiere acceso y saldo API; búsqueda, ranking, conexiones y reseñas funcionan sin ese servicio.
 
 Las explicaciones se generan al pulsar “Explicar esta recomendación”; no alteran el orden. Se guarda una caché local por modelo, prompt y evidencia. Una clave vencida requiere reemplazo para generar explicaciones nuevas. No se distribuye la clave utilizada durante el desarrollo ni la caché del generador en el paquete de datos.
 

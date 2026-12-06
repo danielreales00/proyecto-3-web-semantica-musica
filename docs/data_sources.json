@@ -1,0 +1,16 @@
+{
+  "assets": [
+    {
+      "kind": "stage2",
+      "filename": "entrega_etapa2.zip",
+      "url": "https://github.com/danielreales00/proyecto-3-web-semantica-musica/releases/download/entrega-etapa-3/entrega_etapa2.zip",
+      "sha256": "08a3aa0e061d308ef2805207e435bc980741c3bda755f8c0282e2317c4a829f1"
+    },
+    {
+      "kind": "reviews",
+      "filename": "reviews_snapshot.zip",
+      "url": "https://github.com/danielreales00/proyecto-3-web-semantica-musica/releases/download/entrega-etapa-3/reviews_snapshot.zip",
+      "sha256": "181dc1f1b6e9f4822cfd54ddc0fb3e3f368855757bec020299c7a307c7ff0f61"
+    }
+  ]
+}

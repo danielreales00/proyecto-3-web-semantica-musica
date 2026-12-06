@@ -1,0 +1,60 @@
+{
+  "source": "Live Chromium interactions with localhost:18080",
+  "captions": [
+    [
+      0.541079249996983,
+      7.544329540996841,
+      "Conexiones musicales | Etapa 3\nGrafo de conocimiento, preferencias y reseñas."
+    ],
+    [
+      9.22905079100019,
+      15.232569915999193,
+      "Buscamos una grabación del catálogo y la usamos como preferencia inicial."
+    ],
+    [
+      15.315040999998018,
+      22.31865741599904,
+      "Añadimos una preferencia textual. El sistema recupera reseñas en su idioma original."
+    ],
+    [
+      23.15206712500003,
+      32.15585541600012,
+      "PageRank personalizado calcula candidatos; el ranking combina grafo y evidencia de reseñas."
+    ],
+    [
+      32.22968149999724,
+      42.23190054099905,
+      "Esta reseña corresponde exactamente a la grabación. Se muestran su autor, fuente y puntajes."
+    ],
+    [
+      42.2966991659996,
+      54.29902233299799,
+      "La explicación se genera desde conexiones y pasajes recuperados. No modifica el orden de resultados."
+    ],
+    [
+      56.884079207997274,
+      64.88760354099941,
+      "Una preferencia diferente produce otro Top-K, calculado al solicitarlo."
+    ],
+    [
+      64.95682358299746,
+      74.96045954099827,
+      "Las reseñas de álbum se identifican como contexto indirecto: no se atribuyen a cada canción."
+    ],
+    [
+      76.10027558299771,
+      85.10341458299808,
+      "También podemos combinar preferencias. Se conservan resultados únicos y conexiones verificables."
+    ],
+    [
+      85.1707206659994,
+      93.17450283299695,
+      "Si falta una reseña, se utiliza el puntaje del grafo. No se inventa evidencia textual."
+    ],
+    [
+      93.1745055829997,
+      100.17834379099804,
+      "Código, datos versionados, informe y verificaciones permiten reproducir la entrega."
+    ]
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "projection": [
+    {
+      "nodeProjection": {
+        "RecNode": {
+          "properties": {},
+          "label": "RecNode"
+        }
+      },
+      "relationshipProjection": {
+        "R_GROUP": {
+          "orientation": "UNDIRECTED",
+          "aggregation": "DEFAULT",
+          "type": "R_GROUP",
+          "properties": {
+            "weight": {
+              "property": "weight",
+              "aggregation": "DEFAULT",
+              "defaultValue": null
+            }
+          },
+          "indexInverse": false
+        },
+        "R_ARTIST": {
+          "orientation": "UNDIRECTED",
+          "aggregation": "DEFAULT",
+          "type": "R_ARTIST",
+          "properties": {
+            "weight": {
+              "property": "weight",
+              "aggregation": "DEFAULT",
+              "defaultValue": null
+            }
+          },
+          "indexInverse": false
+        },
+        "R_GENRE": {
+          "orientation": "UNDIRECTED",
+          "aggregation": "DEFAULT",
+          "type": "R_GENRE",
+          "properties": {
+            "weight": {
+              "property": "weight",
+              "aggregation": "DEFAULT",
+              "defaultValue": null
+            }
+          },
+          "indexInverse": false
+        },
+        "R_COMPOSER": {
+          "orientation": "UNDIRECTED",
+          "aggregation": "DEFAULT",
+          "type": "R_COMPOSER",
+          "properties": {
+            "weight": {
+              "property": "weight",
+              "aggregation": "DEFAULT",
+              "defaultValue": null
+            }
+          },
+          "indexInverse": false
+        },
+        "R_WORK": {
+          "orientation": "UNDIRECTED",
+          "aggregation": "DEFAULT",
+          "type": "R_WORK",
+          "properties": {
+            "weight": {
+              "property": "weight",
+              "aggregation": "DEFAULT",
+              "defaultValue": null
+            }
+          },
+          "indexInverse": false
+        }
+      },
+      "graphName": "musica_recommendations",
+      "nodeCount": 173801,
+      "relationshipCount": 578148,
+      "projectMillis": 1204
+    }
+  ],
+  "class_counts": [
+    {
+      "label": "mus__Agrupacion",
+      "count": 13842
+    },
+    {
+      "label": "mus__Album",
+      "count": 27053
+    },
+    {
+      "label": "mus__AnalisisAcustico",
+      "count": 118203
+    },
+    {
+      "label": "mus__Artista",
+      "count": 48592
+    },
+    {
+      "label": "mus__AsignacionGenero",
+      "count": 137218
+    },
+    {
+      "label": "mus__CapturaFuente",
+      "count": 39
+    },
+    {
+      "label": "mus__Correspondencia",
+      "count": 101000
+    },
+    {
+      "label": "mus__CreditoArtistico",
+      "count": 65032
+    },
+    {
+      "label": "mus__EP",
+      "count": 1199
+    },
+    {
+      "label": "mus__Fuente",
+      "count": 9
+    },
+    {
+      "label": "mus__GeneroMusical",
+      "count": 1968
+    },
+    {
+      "label": "mus__Grabacion",
+      "count": 100000
+    },
+    {
+      "label": "mus__GrupoLanzamientos",
+      "count": 33277
+    },
+    {
+      "label": "mus__Lanzamiento",
+      "count": 57373
+    },
+    {
+      "label": "mus__ObraMusical",
+      "count": 10003
+    },
+    {
+      "label": "mus__Persona",
+      "count": 32031
+    },
+    {
+      "label": "mus__PublicacionDiscografica",
+      "count": 61502
+    },
+    {
+      "label": "mus__SelloDiscografico",
+      "count": 8699
+    },
+    {
+      "label": "mus__Sencillo",
+      "count": 2020
+    }
+  ],
+  "relationships": [
+    {
+      "relationship": "R_ARTIST",
+      "count": 101263
+    },
+    {
+      "relationship": "R_COMPOSER",
+      "count": 8134
+    },
+    {
+      "relationship": "R_GENRE",
+      "count": 137217
+    },
+    {
+      "relationship": "R_GROUP",
+      "count": 32408
+    },
+    {
+      "relationship": "R_WORK",
+      "count": 10052
+    },
+    {
+      "relationship": "mus__acreditaEntidad",
+      "count": 65032
+    },
+    {
+      "relationship": "mus__apareceEn",
+      "count": 80183
+    },
+    {
+      "relationship": "mus__artistaAcreditado",
+      "count": 65032
+    },
+    {
+      "relationship": "mus__artistaSuministrado",
+      "count": 100000
+    },
+    {
+      "relationship": "mus__compuso",
+      "count": 8134
+    },
+    {
+      "relationship": "mus__fuente",
+      "count": 771261
+    },
+    {
+      "relationship": "mus__generoAsignado",
+      "count": 137218
+    },
+    {
+      "relationship": "mus__interpretaObra",
+      "count": 10070
+    },
+    {
+      "relationship": "mus__perteneceAGrupo",
+      "count": 57333
+    },
+    {
+      "relationship": "mus__produjo",
+      "count": 8019
+    },
+    {
+      "relationship": "mus__publicadoPor",
+      "count": 58847
+    },
+    {
+      "relationship": "mus__respaldadoPor",
+      "count": 880993
+    },
+    {
+      "relationship": "mus__selloPublicacion",
+      "count": 61198
+    },
+    {
+      "relationship": "mus__tieneAnalisis",
+      "count": 118232
+    },
+    {
+      "relationship": "mus__tieneAsignacionGenero",
+      "count": 137218
+    },
+    {
+      "relationship": "mus__tieneCorrespondencia",
+      "count": 101000
+    },
+    {
+      "relationship": "mus__tieneCredito",
+      "count": 65032
+    },
+    {
+      "relationship": "mus__tienePublicacion",
+      "count": 61502
+    },
+    {
+      "relationship": "owl__disjointWith",
+      "count": 3
+    },
+    {
+      "relationship": "owl__inverseOf",
+      "count": 4
+    },
+    {
+      "relationship": "owl__onClass",
+      "count": 3
+    },
+    {
+      "relationship": "owl__onProperty",
+      "count": 3
+    },
+    {
+      "relationship": "owl__propertyChainAxiom",
+      "count": 1
+    },
+    {
+      "relationship": "owl__unionOf",
+      "count": 3
+    },
+    {
+      "relationship": "rdf__first",
+      "count": 11
+    },
+    {
+      "relationship": "rdf__rest",
+      "count": 11
+    },
+    {
+      "relationship": "rdf__type",
+      "count": 819156
+    },
+    {
+      "relationship": "rdfs__domain",
+      "count": 70
+    },
+    {
+      "relationship": "rdfs__range",
+      "count": 70
+    },
+    {
+      "relationship": "rdfs__subClassOf",
+      "count": 8
+    }
+  ],
+  "canonical_recordings": 99965,
+  "seconds": 18.33,
+  "relationship_weights": {
+    "R_ARTIST": 2.0,
+    "R_WORK": 2.0,
+    "R_COMPOSER": 1.5,
+    "R_GROUP": 1.0,
+    "R_GENRE": 0.5
+  }
+}

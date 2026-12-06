@@ -1,0 +1,1 @@
+{"tests":39,"passed":39,"failed":0,"command":"../../.venv/bin/python -m unittest discover -s tests -v","working_directory":"data/stage2","scope":"Existing Stage 2 regression suite; not a full HermiT population check"}

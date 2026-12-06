@@ -1,0 +1,20 @@
+{
+  "total_songs": 100000,
+  "by_source_entity": {
+    "recording": {
+      "api_count": 372,
+      "unique_reviews_scanned": 372,
+      "matched_songs": 1,
+      "matched_reviews": 1
+    },
+    "release_group": {
+      "api_count": 11822,
+      "unique_reviews_scanned": 11277,
+      "matched_songs": 2187,
+      "matched_reviews": 1374
+    }
+  },
+  "unique_songs_with_text": 2188,
+  "reviews": 1375,
+  "status": "complete"
+}

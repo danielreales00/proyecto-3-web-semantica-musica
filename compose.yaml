@@ -1,0 +1,27 @@
+name: musica-etapa3
+services:
+  neo4j:
+    image: neo4j:5.26.32-community
+    user: "7474:7474"
+    ports:
+      - '127.0.0.1:17474:7474'
+      - '127.0.0.1:17687:7687'
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?Set NEO4J_PASSWORD in .env}
+      NEO4J_server_memory_heap_initial__size: 1G
+      NEO4J_server_memory_heap_max__size: 3G
+      NEO4J_server_memory_pagecache_size: 1G
+      NEO4J_dbms_security_procedures_unrestricted: n10s.*,gds.*
+      NEO4J_dbms_security_procedures_allowlist: n10s.*,gds.*
+    volumes:
+      - neo4j-data:/data
+      - ./plugins:/plugins:ro
+      - ./data/stage2:/var/lib/neo4j/import/stage2:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -q --spider http://localhost:7474 || exit 1']
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+volumes:
+  neo4j-data:

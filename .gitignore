@@ -1,0 +1,11 @@
+.env
+.env.local
+.venv/
+__pycache__/
+*.pyc
+data/
+plugins/*.jar
+*.log
+deliverables/*.webm
+deliverables/*.mp4
+deliverables/*.zip

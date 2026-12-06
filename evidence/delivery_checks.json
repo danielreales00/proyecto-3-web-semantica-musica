@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "report_pages": 5,
+  "artifacts": {
+    "informe_etapa3.pdf": {
+      "bytes": 163932,
+      "sha256": "aa24f13712a5f1a67a0f1ea962ec7dd557af0f290319b73d5066ae1377733822"
+    },
+    "demo_etapa3.mp4": {
+      "bytes": 1791908,
+      "sha256": "3c99d78b2758254228d246b0681c57e88788ae782b17fdd65639e9a57b6809bd"
+    },
+    "reviews_snapshot.zip": {
+      "bytes": 14530641,
+      "sha256": "181dc1f1b6e9f4822cfd54ddc0fb3e3f368855757bec020299c7a307c7ff0f61"
+    }
+  }
+}

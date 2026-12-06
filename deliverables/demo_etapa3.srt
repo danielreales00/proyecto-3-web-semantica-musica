@@ -1,0 +1,45 @@
+1
+00:00:00,541 --> 00:00:07,544
+Conexiones musicales | Etapa 3
+Grafo de conocimiento, preferencias y reseñas.
+
+2
+00:00:09,229 --> 00:00:15,232
+Buscamos una grabación del catálogo y la usamos como preferencia inicial.
+
+3
+00:00:15,315 --> 00:00:22,318
+Añadimos una preferencia textual. El sistema recupera reseñas en su idioma original.
+
+4
+00:00:23,152 --> 00:00:32,155
+PageRank personalizado calcula candidatos; el ranking combina grafo y evidencia de reseñas.
+
+5
+00:00:32,229 --> 00:00:42,231
+Esta reseña corresponde exactamente a la grabación. Se muestran su autor, fuente y puntajes.
+
+6
+00:00:42,296 --> 00:00:54,299
+La explicación se genera desde conexiones y pasajes recuperados. No modifica el orden de resultados.
+
+7
+00:00:56,884 --> 00:01:04,887
+Una preferencia diferente produce otro Top-K, calculado al solicitarlo.
+
+8
+00:01:04,956 --> 00:01:14,960
+Las reseñas de álbum se identifican como contexto indirecto: no se atribuyen a cada canción.
+
+9
+00:01:16,100 --> 00:01:25,103
+También podemos combinar preferencias. Se conservan resultados únicos y conexiones verificables.
+
+10
+00:01:25,170 --> 00:01:33,174
+Si falta una reseña, se utiliza el puntaje del grafo. No se inventa evidencia textual.
+
+11
+00:01:33,174 --> 00:01:40,178
+Código, datos versionados, informe y verificaciones permiten reproducir la entrega.
+

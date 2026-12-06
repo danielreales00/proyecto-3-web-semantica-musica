@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "class_counts": {
+    "Agrupacion": 13842,
+    "Album": 27053,
+    "AnalisisAcustico": 118203,
+    "Artista": 48592,
+    "AsignacionGenero": 137218,
+    "CapturaFuente": 39,
+    "Correspondencia": 101000,
+    "CreditoArtistico": 65032,
+    "EP": 1199,
+    "Fuente": 9,
+    "GeneroMusical": 1968,
+    "Grabacion": 100000,
+    "GrupoLanzamientos": 33277,
+    "Lanzamiento": 57373,
+    "ObraMusical": 10003,
+    "Persona": 32031,
+    "PublicacionDiscografica": 61502,
+    "SelloDiscografico": 8699,
+    "Sencillo": 2020
+  },
+  "checks": {
+    "recordings": 100000,
+    "recordings_with_accepted_mbid": 32175,
+    "invalid_credits": 0,
+    "invalid_genre_assignments": 0,
+    "composition_paths": 8320,
+    "release_group_paths": 80143,
+    "canonical_recordings": 99965,
+    "musical_projection_edges": 289074
+  },
+  "cypher": {
+    "recordings": "MATCH (n:mus__Grabacion) RETURN count(n) AS count",
+    "recordings_with_accepted_mbid": "MATCH (n:mus__Grabacion) WHERE n.mus__mbid IS NOT NULL RETURN count(n) AS count",
+    "invalid_credits": "MATCH (c:mus__CreditoArtistico) OPTIONAL MATCH (c)-[:mus__artistaAcreditado]->(a) WITH c,count(DISTINCT a) AS artists OPTIONAL MATCH (c)-[:mus__acreditaEntidad]->(s) WITH c,artists,count(DISTINCT s) AS subjects WHERE artists<>1 OR subjects<>1 RETURN count(c) AS count",
+    "invalid_genre_assignments": "MATCH (a:mus__AsignacionGenero) OPTIONAL MATCH (a)-[:mus__generoAsignado]->(g) WITH a,count(DISTINCT g) AS genres WHERE genres<>1 RETURN count(a) AS count",
+    "composition_paths": "MATCH (g:mus__Grabacion)-[:mus__interpretaObra]->(w:mus__ObraMusical)<-[:mus__compuso]-(a:mus__Artista) RETURN count(*) AS count",
+    "release_group_paths": "MATCH (g:mus__Grabacion)-[:mus__apareceEn]->(r:mus__Lanzamiento)-[:mus__perteneceAGrupo]->(a:mus__GrupoLanzamientos) RETURN count(*) AS count",
+    "canonical_recordings": "MATCH (s:Song) RETURN count(s) AS count",
+    "musical_projection_edges": "MATCH ()-[r:R_ARTIST|R_WORK|R_GROUP|R_COMPOSER|R_GENRE]->() RETURN count(r) AS count"
+  },
+  "note": "The RDF file contains 8,128,035 serialized instance triples including repeats; Stage 2 reports 7,606,648 distinct instance triples. n10s parsed counts are not distinct-triple counts."
+}

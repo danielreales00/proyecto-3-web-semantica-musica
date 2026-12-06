@@ -1,0 +1,1670 @@
+{
+  "passed": true,
+  "scenario_count": 5,
+  "deterministic_repeat_checks": 4,
+  "unknown_seed_rejected": true,
+  "seed_exclusion_checked": true,
+  "median_seconds": 0.36,
+  "scenarios": [
+    {
+      "scenario": "Radiohead",
+      "preference": "guitar atmospheric",
+      "seconds": 0.562,
+      "returned": 10,
+      "reviewed_results": 6,
+      "unique_artists": 1,
+      "reviewed_candidates": 10,
+      "order_changes_within_final_list": 6,
+      "result": {
+        "results": [
+          {
+            "uri": "https://example.org/musica/Grabacion/TRGCCDP128E0781B21",
+            "track_id": "TRGCCDP128E0781B21",
+            "title": "Sulk",
+            "artist": "Radiohead",
+            "mbid": "b6f2797c-4de2-418a-b935-24ad8fcd8251",
+            "graph_raw": 0.020808379659976707,
+            "evidence": [],
+            "graph_score": 1.0,
+            "review_relevance": 0.0,
+            "score": 1.0,
+            "review_signal": 1.0,
+            "review_scope": [],
+            "rank": 1,
+            "connections": [
+              {
+                "entities": [
+                  "Radiohead",
+                  "Sulk"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRUOCBA128E07822DF",
+            "track_id": "TRUOCBA128E07822DF",
+            "title": "A Reminder",
+            "artist": "Radiohead",
+            "mbid": "72f541ac-0d82-44e1-9f12-e50a7d23cfcf",
+            "graph_raw": 0.01841429156632401,
+            "evidence": [],
+            "graph_score": 0.8849459625029076,
+            "review_relevance": 0.0,
+            "score": 0.8849459625029076,
+            "review_signal": 0.8849459625029076,
+            "review_scope": [],
+            "rank": 2,
+            "connections": [
+              {
+                "entities": [
+                  "Radiohead",
+                  "A Reminder"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRBHKXX128F4252D02",
+            "track_id": "TRBHKXX128F4252D02",
+            "title": "Everything In Its Right Place",
+            "artist": "Radiohead",
+            "mbid": "60bd9d53-01ff-4562-8058-eb44b3940317",
+            "graph_raw": 0.018180979414322358,
+            "evidence": [],
+            "graph_score": 0.8737335492437237,
+            "review_relevance": 0.0,
+            "score": 0.8737335492437237,
+            "review_signal": 0.8737335492437237,
+            "review_scope": [],
+            "rank": 3,
+            "connections": [
+              {
+                "entities": [
+                  "Radiohead",
+                  "Everything In Its Right Place"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRJRBYE128F4252EA9",
+            "track_id": "TRJRBYE128F4252EA9",
+            "title": "Motion Picture Soundtrack",
+            "artist": "Radiohead",
+            "mbid": "1028eb84-91ff-4a23-925b-7a46866a5771",
+            "graph_raw": 0.01746983119280975,
+            "evidence": [
+              {
+                "id": "30495d89-3577-4358-8629-4a14a565ba4b:1",
+                "review_id": "30495d89-3577-4358-8629-4a14a565ba4b",
+                "text": "the time. And that was jazz, classical music and modern electronica in the guise of the [Aphex Twin ](http://www.bbc.co.uk/music/artist/qjbd/)and his cohorts on Sheffield's Warp label. Suddenly, as Ed O'Brien's now-famous blog of the recording process related, things started getting weird. Primarily a guitar and drums-driven band, suddenly they were producing songs with little of either. What's more the whole shape of such 'songs' was being lost. Instead the band began each song as an experiment on how to work in new ways. They sampled other artists (\"Idioteque\") themselves. They conducted a brass ensemble (\"The National Anthem\"). They tried to transmute their previous dread into art (\"How To Disappear Completely\"). This was rock finally growing out of its six-string straightjacket and embraciong cutting-edge advances in sound. Vaguely concerning itself with anti-commercialism and globalism in general, it left all listeners with a sense of the madness of modern life. Job well done! And just as the band were about to unleash this monster on the world they nearly fell at the last hurdle; falling out badly over the running order. But more",
+                "bm25": 1.6820534572082184,
+                "entity_type": "release_group",
+                "entity_id": "e75c0549-ad55-39e3-8025-c72c5d4a3c5d",
+                "entity_title": "Kid A",
+                "url": "https://critiquebrainz.org/review/30495d89-3577-4358-8629-4a14a565ba4b",
+                "author": "Chris Jones",
+                "rating": null,
+                "license": "CC BY-NC-SA 3.0",
+                "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+              }
+            ],
+            "graph_score": 0.8395574993478039,
+            "review_relevance": 0.9364871123776514,
+            "score": 0.8371190663348909,
+            "review_signal": 0.8273653342832386,
+            "review_scope": [
+              "release_group"
+            ],
+            "rank": 4,
+            "connections": [
+              {
+                "entities": [
+                  "Radiohead",
+                  "Motion Picture Soundtrack"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRBSUCY128E07817F5",
+            "track_id": "TRBSUCY128E07817F5",
+            "title": "The Gloaming",
+            "artist": "Radiohead",
+            "mbid": "",
+            "graph_raw": 0.012609590786718083,
+            "evidence": [
+              {
+                "id": "68a66c70-c565-440a-840c-f838119211cd:0",
+                "review_id": "68a66c70-c565-440a-840c-f838119211cd",
+                "text": "So here it is at last. The most anticipated album release of the year. Many of you probably became sick of all the incredible hype weeks ago. Those lucky few who've been listening to Hail To The Thief, by fair means or foul, have been ranting and raving for weeks. Annoying the rest of us who have to (or want to) wait until the official release date. They've been foaming at the mouth with excitement; \"The Saviours of Rock 'n' Roll return with best album in the world ever!!\" and such like. But is it justified? To be honest, I loved OK Computer but was alienated by Kid A and didn't really get into Amnesiac for one reason or another. Hail To The Thief is without question more accessible than its two predecessors. But to say it's a step backwards or disappointing in any way is foolish. Radiohead, the most popular innovative band on the planet, haven't broken any new ground here, as they did with Kid A. This album sees a return to simple song construction. Guitar, drums and",
+                "bm25": 1.79613091838247,
+                "entity_type": "release_group",
+                "entity_id": "5c14fd50-a2f1-3672-9537-b0dad91bea2f",
+                "entity_title": "Hail to the Thief",
+                "url": "https://critiquebrainz.org/review/68a66c70-c565-440a-840c-f838119211cd",
+                "author": "Dan Tallis",
+                "rating": null,
+                "license": "CC BY-NC-SA 3.0",
+                "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+              },
+              {
+                "id": "e8c3b1d8-32b7-404c-9423-1d55062a9f97:0",
+                "review_id": "e8c3b1d8-32b7-404c-9423-1d55062a9f97",
+                "text": "Hail to the Thief feels like Radiohead wrestling in real time with a world that’s coming apart and a band that’s already reinvented itself twice. It’s messy, overstuffed, and absolutely worth living in. The guitars are back, but they’re wired through all the paranoia of Kid A and Amnesiac: “2 + 2 = 5” and “There There” hit like classic rock songs that grew up reading Orwell, while “Myxomatosis,” “The Gloaming,” and “Backdrifts” keep tugging the record back into the digital swamp. The sequencing can drag, but the hit rate is stupidly high—“Where I End and You Begin,” “A Wolf at the Door,” and “Sail to the Moon” all feel like different shades of the same creeping dread. It’s not the clean, capital‑C Classic in their catalog, but as a snapshot of early‑2000s anxiety—sirens, slogans, doomscrolling before the scroll—it might be their most humanly chaotic album.",
+                "bm25": 0.0,
+                "entity_type": "release_group",
+                "entity_id": "5c14fd50-a2f1-3672-9537-b0dad91bea2f",
+                "entity_title": "Hail to the Thief",
+                "url": "https://critiquebrainz.org/review/e8c3b1d8-32b7-404c-9423-1d55062a9f97",
+                "author": "smcamp1234",
+                "rating": 4,
+                "license": "CC BY-SA 3.0",
+                "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+              }
+            ],
+            "graph_score": 0.6059861936761778,
+            "review_relevance": 1.0,
+            "score": 0.6722889549409423,
+            "review_signal": 0.9375,
+            "review_scope": [
+              "release_group"
+            ],
+            "rank": 5,
+            "connections": [
+              {
+                "entities": [
+                  "Radiohead",
+                  "The Gloaming"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRERZDW128F932E741",
+            "track_id": "TRERZDW128F932E741",
+            "title": "Sail To The Moon (BBC Radio 1's Jo Whiley's Live Lounge - 28/05/03)",
+            "artist": "Radiohead",
+            "mbid": "",
+            "graph_raw": 0.012609590786718083,
+            "evidence": [
+              {
+                "id": "68a66c70-c565-440a-840c-f838119211cd:0",
+                "review_id": "68a66c70-c565-440a-840c-f838119211cd",
+                "text": "So here it is at last. The most anticipated album release of the year. Many of you probably became sick of all the incredible hype weeks ago. Those lucky few who've been listening to Hail To The Thief, by fair means or foul, have been ranting and raving for weeks. Annoying the rest of us who have to (or want to) wait until the official release date. They've been foaming at the mouth with excitement; \"The Saviours of Rock 'n' Roll return with best album in the world ever!!\" and such like. But is it justified? To be honest, I loved OK Computer but was alienated by Kid A and didn't really get into Amnesiac for one reason or another. Hail To The Thief is without question more accessible than its two predecessors. But to say it's a step backwards or disappointing in any way is foolish. Radiohead, the most popular innovative band on the planet, haven't broken any new ground here, as they did with Kid A. This album sees a return to simple song construction. Guitar, drums and",
+                "bm25": 1.79613091838247,
+                "entity_type": "release_group",
+                "entity_id": "5c14fd50-a2f1-3672-9537-b0dad91bea2f",
+                "entity_title": "Hail to the Thief",
+                "url": "https://critiquebrainz.org/review/68a66c70-c565-440a-840c-f838119211cd",
+                "author": "Dan Tallis",
+                "rating": null,
+                "license": "CC BY-NC-SA 3.0",
+                "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+              },
+              {
+                "id": "e8c3b1d8-32b7-404c-9423-1d55062a9f97:0",
+                "review_id": "e8c3b1d8-32b7-404c-9423-1d55062a9f97",
+                "text": "Hail to the Thief feels like Radiohead wrestling in real time with a world that’s coming apart and a band that’s already reinvented itself twice. It’s messy, overstuffed, and absolutely worth living in. The guitars are back, but they’re wired through all the paranoia of Kid A and Amnesiac: “2 + 2 = 5” and “There There” hit like classic rock songs that grew up reading Orwell, while “Myxomatosis,” “The Gloaming,” and “Backdrifts” keep tugging the record back into the digital swamp. The sequencing can drag, but the hit rate is stupidly high—“Where I End and You Begin,” “A Wolf at the Door,” and “Sail to the Moon” all feel like different shades of the same creeping dread. It’s not the clean, capital‑C Classic in their catalog, but as a snapshot of early‑2000s anxiety—sirens, slogans, doomscrolling before the scroll—it might be their most humanly chaotic album.",
+                "bm25": 0.0,
+                "entity_type": "release_group",
+                "entity_id": "5c14fd50-a2f1-3672-9537-b0dad91bea2f",
+                "entity_title": "Hail to the Thief",
+                "url": "https://critiquebrainz.org/review/e8c3b1d8-32b7-404c-9423-1d55062a9f97",
+                "author": "smcamp1234",
+                "rating": 4,
+                "license": "CC BY-SA 3.0",
+                "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+              }
+            ],
+            "graph_score": 0.6059861936761778,
+            "review_relevance": 1.0,
+            "score": 0.6722889549409423,
+            "review_signal": 0.9375,
+            "review_scope": [
+              "release_group"
+            ],
+            "rank": 6,
+            "connections": [
+              {
+                "entities": [
+                  "Radiohead",
+                  "Sail To The Moon (BBC Radio 1's Jo Whiley's Live Lounge - 28/05/03)"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TROBYPP128F932E740",
+            "track_id": "TROBYPP128F932E740",
+            "title": "I Will (Los Angeles Version)",
+            "artist": "Radiohead",
+            "mbid": "",
+            "graph_raw": 0.012609590786718083,
+            "evidence": [
+              {
+                "id": "68a66c70-c565-440a-840c-f838119211cd:0",
+                "review_id": "68a66c70-c565-440a-840c-f838119211cd",
+                "text": "So here it is at last. The most anticipated album release of the year. Many of you probably became sick of all the incredible hype weeks ago. Those lucky few who've been listening to Hail To The Thief, by fair means or foul, have been ranting and raving for weeks. Annoying the rest of us who have to (or want to) wait until the official release date. They've been foaming at the mouth with excitement; \"The Saviours of Rock 'n' Roll return with best album in the world ever!!\" and such like. But is it justified? To be honest, I loved OK Computer but was alienated by Kid A and didn't really get into Amnesiac for one reason or another. Hail To The Thief is without question more accessible than its two predecessors. But to say it's a step backwards or disappointing in any way is foolish. Radiohead, the most popular innovative band on the planet, haven't broken any new ground here, as they did with Kid A. This album sees a return to simple song construction. Guitar, drums and",
+                "bm25": 1.79613091838247,
+                "entity_type": "release_group",
+                "entity_id": "5c14fd50-a2f1-3672-9537-b0dad91bea2f",
+                "entity_title": "Hail to the Thief",
+                "url": "https://critiquebrainz.org/review/68a66c70-c565-440a-840c-f838119211cd",
+                "author": "Dan Tallis",
+                "rating": null,
+                "license": "CC BY-NC-SA 3.0",
+                "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+              },
+              {
+                "id": "e8c3b1d8-32b7-404c-9423-1d55062a9f97:0",
+                "review_id": "e8c3b1d8-32b7-404c-9423-1d55062a9f97",
+                "text": "Hail to the Thief feels like Radiohead wrestling in real time with a world that’s coming apart and a band that’s already reinvented itself twice. It’s messy, overstuffed, and absolutely worth living in. The guitars are back, but they’re wired through all the paranoia of Kid A and Amnesiac: “2 + 2 = 5” and “There There” hit like classic rock songs that grew up reading Orwell, while “Myxomatosis,” “The Gloaming,” and “Backdrifts” keep tugging the record back into the digital swamp. The sequencing can drag, but the hit rate is stupidly high—“Where I End and You Begin,” “A Wolf at the Door,” and “Sail to the Moon” all feel like different shades of the same creeping dread. It’s not the clean, capital‑C Classic in their catalog, but as a snapshot of early‑2000s anxiety—sirens, slogans, doomscrolling before the scroll—it might be their most humanly chaotic album.",
+                "bm25": 0.0,
+                "entity_type": "release_group",
+                "entity_id": "5c14fd50-a2f1-3672-9537-b0dad91bea2f",
+                "entity_title": "Hail to the Thief",
+                "url": "https://critiquebrainz.org/review/e8c3b1d8-32b7-404c-9423-1d55062a9f97",
+                "author": "smcamp1234",
+                "rating": 4,
+                "license": "CC BY-SA 3.0",
+                "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+              }
+            ],
+            "graph_score": 0.6059861936761778,
+            "review_relevance": 1.0,
+            "score": 0.6722889549409423,
+            "review_signal": 0.9375,
+            "review_scope": [
+              "release_group"
+            ],
+            "rank": 7,
+            "connections": [
+              {
+                "entities": [
+                  "Radiohead",
+                  "I Will (Los Angeles Version)"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRHXQYI128F932E795",
+            "track_id": "TRHXQYI128F932E795",
+            "title": "Motion Picture Soundtrack (Live At Canal+ Studios_ Paris)",
+            "artist": "Radiohead",
+            "mbid": "",
+            "graph_raw": 0.01260771673563654,
+            "evidence": [
+              {
+                "id": "30495d89-3577-4358-8629-4a14a565ba4b:1",
+                "review_id": "30495d89-3577-4358-8629-4a14a565ba4b",
+                "text": "the time. And that was jazz, classical music and modern electronica in the guise of the [Aphex Twin ](http://www.bbc.co.uk/music/artist/qjbd/)and his cohorts on Sheffield's Warp label. Suddenly, as Ed O'Brien's now-famous blog of the recording process related, things started getting weird. Primarily a guitar and drums-driven band, suddenly they were producing songs with little of either. What's more the whole shape of such 'songs' was being lost. Instead the band began each song as an experiment on how to work in new ways. They sampled other artists (\"Idioteque\") themselves. They conducted a brass ensemble (\"The National Anthem\"). They tried to transmute their previous dread into art (\"How To Disappear Completely\"). This was rock finally growing out of its six-string straightjacket and embraciong cutting-edge advances in sound. Vaguely concerning itself with anti-commercialism and globalism in general, it left all listeners with a sense of the madness of modern life. Job well done! And just as the band were about to unleash this monster on the world they nearly fell at the last hurdle; falling out badly over the running order. But more",
+                "bm25": 1.6820534572082184,
+                "entity_type": "release_group",
+                "entity_id": "e75c0549-ad55-39e3-8025-c72c5d4a3c5d",
+                "entity_title": "Kid A",
+                "url": "https://critiquebrainz.org/review/30495d89-3577-4358-8629-4a14a565ba4b",
+                "author": "Chris Jones",
+                "rating": null,
+                "license": "CC BY-NC-SA 3.0",
+                "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+              }
+            ],
+            "graph_score": 0.6058961313497416,
+            "review_relevance": 0.9364871123776514,
+            "score": 0.650189971936441,
+            "review_signal": 0.8273653342832386,
+            "review_scope": [
+              "release_group"
+            ],
+            "rank": 8,
+            "connections": [
+              {
+                "entities": [
+                  "Radiohead",
+                  "Motion Picture Soundtrack (Live At Canal+ Studios_ Paris)"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TROAGDH128F932E782",
+            "track_id": "TROAGDH128F932E782",
+            "title": "Everything In Its Right Place (BBC Radio One Evening Session - 15/11/00)",
+            "artist": "Radiohead",
+            "mbid": "",
+            "graph_raw": 0.01260771673563654,
+            "evidence": [
+              {
+                "id": "30495d89-3577-4358-8629-4a14a565ba4b:1",
+                "review_id": "30495d89-3577-4358-8629-4a14a565ba4b",
+                "text": "the time. And that was jazz, classical music and modern electronica in the guise of the [Aphex Twin ](http://www.bbc.co.uk/music/artist/qjbd/)and his cohorts on Sheffield's Warp label. Suddenly, as Ed O'Brien's now-famous blog of the recording process related, things started getting weird. Primarily a guitar and drums-driven band, suddenly they were producing songs with little of either. What's more the whole shape of such 'songs' was being lost. Instead the band began each song as an experiment on how to work in new ways. They sampled other artists (\"Idioteque\") themselves. They conducted a brass ensemble (\"The National Anthem\"). They tried to transmute their previous dread into art (\"How To Disappear Completely\"). This was rock finally growing out of its six-string straightjacket and embraciong cutting-edge advances in sound. Vaguely concerning itself with anti-commercialism and globalism in general, it left all listeners with a sense of the madness of modern life. Job well done! And just as the band were about to unleash this monster on the world they nearly fell at the last hurdle; falling out badly over the running order. But more",
+                "bm25": 1.6820534572082184,
+                "entity_type": "release_group",
+                "entity_id": "e75c0549-ad55-39e3-8025-c72c5d4a3c5d",
+                "entity_title": "Kid A",
+                "url": "https://critiquebrainz.org/review/30495d89-3577-4358-8629-4a14a565ba4b",
+                "author": "Chris Jones",
+                "rating": null,
+                "license": "CC BY-NC-SA 3.0",
+                "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+              }
+            ],
+            "graph_score": 0.6058961313497416,
+            "review_relevance": 0.9364871123776514,
+            "score": 0.650189971936441,
+            "review_signal": 0.8273653342832386,
+            "review_scope": [
+              "release_group"
+            ],
+            "rank": 9,
+            "connections": [
+              {
+                "entities": [
+                  "Radiohead",
+                  "Everything In Its Right Place (BBC Radio One Evening Session - 15/11/00)"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRAMXGR128E07822CC",
+            "track_id": "TRAMXGR128E07822CC",
+            "title": "Bullet Proof ... I Wish I Was (Acoustic)",
+            "artist": "Radiohead",
+            "mbid": "",
+            "graph_raw": 0.012609590786718083,
+            "evidence": [],
+            "graph_score": 0.6059861936761778,
+            "review_relevance": 0.0,
+            "score": 0.6059861936761778,
+            "review_signal": 0.6059861936761778,
+            "review_scope": [],
+            "rank": 10,
+            "connections": [
+              {
+                "entities": [
+                  "Radiohead",
+                  "Bullet Proof ... I Wish I Was (Acoustic)"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          }
+        ],
+        "seeds": [
+          {
+            "id": 870,
+            "uri": "https://example.org/musica/Artista/a74b1b7f-71a5-4011-9441-d0b5e4122711",
+            "name": "Radiohead"
+          }
+        ],
+        "preference": "guitar atmospheric",
+        "retrieval_query": "guitar atmospheric",
+        "candidate_count": 100,
+        "parameters": {
+          "algorithm": "Personalized PageRank",
+          "damping": 0.85,
+          "iterations": 50,
+          "graph_weight": 0.8,
+          "review_weight": 0.2,
+          "review_text_weight": 0.75,
+          "review_rating_weight": 0.25
+        },
+        "review_coverage_in_candidates": 10
+      }
+    },
+    {
+      "scenario": "All Saints",
+      "preference": "vocals",
+      "seconds": 0.355,
+      "returned": 10,
+      "reviewed_results": 1,
+      "unique_artists": 1,
+      "reviewed_candidates": 4,
+      "order_changes_within_final_list": 0,
+      "result": {
+        "results": [
+          {
+            "uri": "https://example.org/musica/Grabacion/TRAESBE128EF341FF5",
+            "track_id": "TRAESBE128EF341FF5",
+            "title": "On And On",
+            "artist": "All Saints",
+            "mbid": "f3d3aaba-e47b-4680-895c-6e1fe0f30b97",
+            "graph_raw": 0.03020715049528403,
+            "evidence": [],
+            "graph_score": 1.0,
+            "review_relevance": 0.0,
+            "score": 1.0,
+            "review_signal": 1.0,
+            "review_scope": [],
+            "rank": 1,
+            "connections": [
+              {
+                "entities": [
+                  "All Saints",
+                  "On And On"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRCJBGR128EF341FF3",
+            "track_id": "TRCJBGR128EF341FF3",
+            "title": "Rock Steady",
+            "artist": "All Saints",
+            "mbid": "11263602-60d8-4f9b-a228-a8bc0dde2d98",
+            "graph_raw": 0.03020715049528403,
+            "evidence": [],
+            "graph_score": 1.0,
+            "review_relevance": 0.0,
+            "score": 1.0,
+            "review_signal": 1.0,
+            "review_scope": [],
+            "rank": 2,
+            "connections": [
+              {
+                "entities": [
+                  "All Saints",
+                  "Rock Steady"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRFNWCH128EF341FFD",
+            "track_id": "TRFNWCH128EF341FFD",
+            "title": "Flashback",
+            "artist": "All Saints",
+            "mbid": "c8f04f44-1b30-420d-a5e2-46d63df70c34",
+            "graph_raw": 0.03020715049528403,
+            "evidence": [],
+            "graph_score": 1.0,
+            "review_relevance": 0.0,
+            "score": 1.0,
+            "review_signal": 1.0,
+            "review_scope": [],
+            "rank": 3,
+            "connections": [
+              {
+                "entities": [
+                  "All Saints",
+                  "Flashback"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRLTSPU128EF341FF6",
+            "track_id": "TRLTSPU128EF341FF6",
+            "title": "Scar",
+            "artist": "All Saints",
+            "mbid": "3c785094-944d-4f61-a9f2-e0c1b5ecd0cf",
+            "graph_raw": 0.03020715049528403,
+            "evidence": [],
+            "graph_score": 1.0,
+            "review_relevance": 0.0,
+            "score": 1.0,
+            "review_signal": 1.0,
+            "review_scope": [],
+            "rank": 4,
+            "connections": [
+              {
+                "entities": [
+                  "All Saints",
+                  "Scar"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRFZJHP128E078F3E8",
+            "track_id": "TRFZJHP128E078F3E8",
+            "title": "All Hooked Up (Single Version)",
+            "artist": "All Saints",
+            "mbid": "d4a87fda-9a3d-4d18-ba5b-64b53d67e0ca",
+            "graph_raw": 0.030069820639523737,
+            "evidence": [],
+            "graph_score": 0.9954537302092848,
+            "review_relevance": 0.0,
+            "score": 0.9954537302092848,
+            "review_signal": 0.9954537302092848,
+            "review_scope": [],
+            "rank": 5,
+            "connections": [
+              {
+                "entities": [
+                  "All Saints",
+                  "All Hooked Up (Single Version)"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRLNGXP128E079585D",
+            "track_id": "TRLNGXP128E079585D",
+            "title": "All Hooked Up (Architechs Vocal)",
+            "artist": "All Saints",
+            "mbid": "8b278151-846b-4ece-9851-8e621e4f826e",
+            "graph_raw": 0.030022606549923822,
+            "evidence": [],
+            "graph_score": 0.9938907198350596,
+            "review_relevance": 0.0,
+            "score": 0.9938907198350596,
+            "review_signal": 0.9938907198350596,
+            "review_scope": [],
+            "rank": 6,
+            "connections": [
+              {
+                "entities": [
+                  "All Saints",
+                  "All Hooked Up (Architechs Vocal)"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRUKDVS128F146E0AC",
+            "track_id": "TRUKDVS128F146E0AC",
+            "title": "Black Coffee (Version 2)",
+            "artist": "All Saints",
+            "mbid": "1ae66ef8-4070-4749-b0fd-338e007fb392",
+            "graph_raw": 0.029485908620606918,
+            "evidence": [],
+            "graph_score": 0.9761234719974757,
+            "review_relevance": 0.0,
+            "score": 0.9761234719974757,
+            "review_signal": 0.9761234719974757,
+            "review_scope": [],
+            "rank": 7,
+            "connections": [
+              {
+                "entities": [
+                  "All Saints",
+                  "Black Coffee (Version 2)"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRKBGVQ128E079164D",
+            "track_id": "TRKBGVQ128E079164D",
+            "title": "Surrender",
+            "artist": "All Saints",
+            "mbid": "47765100-77c4-4a5f-b23e-c7314346c0e0",
+            "graph_raw": 0.028310508788503778,
+            "evidence": [],
+            "graph_score": 0.9372121608399853,
+            "review_relevance": 0.0,
+            "score": 0.9372121608399853,
+            "review_signal": 0.9372121608399853,
+            "review_scope": [],
+            "rank": 8,
+            "connections": [
+              {
+                "entities": [
+                  "All Saints",
+                  "Surrender"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRIODZU128E078F3E2",
+            "track_id": "TRIODZU128E078F3E2",
+            "title": "Under The Bridge",
+            "artist": "All Saints",
+            "mbid": "617bd6d0-3672-4ff1-a2ea-e7b046d2ed85",
+            "graph_raw": 0.024654809149944047,
+            "evidence": [
+              {
+                "id": "1f97074f-a438-44f4-b971-28be13b04911:0",
+                "review_id": "1f97074f-a438-44f4-b971-28be13b04911",
+                "text": "I know that at the time, a lot of people praised this verison for being \"hip\" and a different take on the original; which it's certainly different. However the pop-R&B twist doesn't sit right for me, considering the weight of the lyrics I feel that the two just don't really mesh. All Saints had a lot of great tracks out during this period, but this isn't one of them.",
+                "bm25": 0.0,
+                "entity_type": "recording",
+                "entity_id": "617bd6d0-3672-4ff1-a2ea-e7b046d2ed85",
+                "entity_title": "Under The Bridge",
+                "url": "https://critiquebrainz.org/review/1f97074f-a438-44f4-b971-28be13b04911",
+                "author": "sound.and.vision",
+                "rating": 2,
+                "license": "CC BY-SA 3.0",
+                "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+              }
+            ],
+            "graph_score": 0.8161911582422572,
+            "review_relevance": 0.0,
+            "score": 0.6654529265938057,
+            "review_signal": 0.0625,
+            "review_scope": [
+              "recording"
+            ],
+            "rank": 9,
+            "connections": [
+              {
+                "entities": [
+                  "All Saints",
+                  "Under The Bridge"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRIYNOE128F148A0B6",
+            "track_id": "TRIYNOE128F148A0B6",
+            "title": "I Know Where It's At (Colour System Inc. Vox)",
+            "artist": "All Saints",
+            "mbid": "",
+            "graph_raw": 0.019386614184668714,
+            "evidence": [],
+            "graph_score": 0.6417889098044971,
+            "review_relevance": 0.0,
+            "score": 0.6417889098044971,
+            "review_signal": 0.6417889098044971,
+            "review_scope": [],
+            "rank": 10,
+            "connections": [
+              {
+                "entities": [
+                  "All Saints",
+                  "I Know Where It's At (Colour System Inc. Vox)"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          }
+        ],
+        "seeds": [
+          {
+            "id": 2976,
+            "uri": "https://example.org/musica/Artista/a371601f-c184-4683-806d-2eb35e88f0d7",
+            "name": "All Saints"
+          }
+        ],
+        "preference": "vocals",
+        "retrieval_query": "vocals",
+        "candidate_count": 100,
+        "parameters": {
+          "algorithm": "Personalized PageRank",
+          "damping": 0.85,
+          "iterations": 50,
+          "graph_weight": 0.8,
+          "review_weight": 0.2,
+          "review_text_weight": 0.75,
+          "review_rating_weight": 0.25
+        },
+        "review_coverage_in_candidates": 4
+      }
+    },
+    {
+      "scenario": "Miles Davis",
+      "preference": "jazz trumpet",
+      "seconds": 0.365,
+      "returned": 10,
+      "reviewed_results": 0,
+      "unique_artists": 2,
+      "reviewed_candidates": 1,
+      "order_changes_within_final_list": 0,
+      "result": {
+        "results": [
+          {
+            "uri": "https://example.org/musica/Grabacion/TRESQGX12903D085A0",
+            "track_id": "TRESQGX12903D085A0",
+            "title": "Last One Down",
+            "artist": "Mike Stern",
+            "mbid": "c296ab48-a5a5-4b1a-98e8-e753bad32f34",
+            "graph_raw": 0.031444865898870036,
+            "evidence": [],
+            "graph_score": 1.0,
+            "review_relevance": 0.0,
+            "score": 1.0,
+            "review_signal": 1.0,
+            "review_scope": [],
+            "rank": 1,
+            "connections": [
+              {
+                "entities": [
+                  "Miles Davis",
+                  "Last One Down"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRZOZFQ12903D08569",
+            "track_id": "TRZOZFQ12903D08569",
+            "title": "Chatter",
+            "artist": "Mike Stern",
+            "mbid": "85d9afe6-8dae-4e9a-959a-b4abe38f4cf9",
+            "graph_raw": 0.031444865898870036,
+            "evidence": [],
+            "graph_score": 1.0,
+            "review_relevance": 0.0,
+            "score": 1.0,
+            "review_signal": 1.0,
+            "review_scope": [],
+            "rank": 2,
+            "connections": [
+              {
+                "entities": [
+                  "Miles Davis",
+                  "Chatter"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRXXUCX128F9348057",
+            "track_id": "TRXXUCX128F9348057",
+            "title": "That's All It Is",
+            "artist": "Mike Stern",
+            "mbid": "62e9f194-4035-4128-aaac-f692c532d414",
+            "graph_raw": 0.0314394099114183,
+            "evidence": [],
+            "graph_score": 0.9998264903571451,
+            "review_relevance": 0.0,
+            "score": 0.9998264903571451,
+            "review_signal": 0.9998264903571451,
+            "review_scope": [],
+            "rank": 3,
+            "connections": [
+              {
+                "entities": [
+                  "Miles Davis",
+                  "That's All It Is"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRBXNKT128F92F3C74",
+            "track_id": "TRBXNKT128F92F3C74",
+            "title": "Fat Time",
+            "artist": "Miles Davis",
+            "mbid": "",
+            "graph_raw": 0.02711246640662951,
+            "evidence": [],
+            "graph_score": 0.862222357501095,
+            "review_relevance": 0.0,
+            "score": 0.862222357501095,
+            "review_signal": 0.862222357501095,
+            "review_scope": [],
+            "rank": 4,
+            "connections": [
+              {
+                "entities": [
+                  "Miles Davis",
+                  "Fat Time"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRCZHGC12903D07209",
+            "track_id": "TRCZHGC12903D07209",
+            "title": "The Vine  (LP Version)",
+            "artist": "Mike Stern",
+            "mbid": "",
+            "graph_raw": 0.027106023202373437,
+            "evidence": [],
+            "graph_score": 0.8620174526916169,
+            "review_relevance": 0.0,
+            "score": 0.8620174526916169,
+            "review_signal": 0.8620174526916169,
+            "review_scope": [],
+            "rank": 5,
+            "connections": [
+              {
+                "entities": [
+                  "Miles Davis",
+                  "The Vine  (LP Version)"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TROGDBX12903D0720C",
+            "track_id": "TROGDBX12903D0720C",
+            "title": "Lose The Suit (LP Version)",
+            "artist": "Mike Stern",
+            "mbid": "",
+            "graph_raw": 0.027106023202373437,
+            "evidence": [],
+            "graph_score": 0.8620174526916169,
+            "review_relevance": 0.0,
+            "score": 0.8620174526916169,
+            "review_signal": 0.8620174526916169,
+            "review_scope": [],
+            "rank": 6,
+            "connections": [
+              {
+                "entities": [
+                  "Miles Davis",
+                  "Lose The Suit (LP Version)"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TROWNSI12903CC098B",
+            "track_id": "TROWNSI12903CC098B",
+            "title": "Moment's Notice  (LP Version)",
+            "artist": "Mike Stern",
+            "mbid": "",
+            "graph_raw": 0.027106023202373437,
+            "evidence": [],
+            "graph_score": 0.8620174526916169,
+            "review_relevance": 0.0,
+            "score": 0.8620174526916169,
+            "review_signal": 0.8620174526916169,
+            "review_scope": [],
+            "rank": 7,
+            "connections": [
+              {
+                "entities": [
+                  "Miles Davis",
+                  "Moment's Notice  (LP Version)"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRPRRRD128E078D8A0",
+            "track_id": "TRPRRRD128E078D8A0",
+            "title": "Jigsaw (LP Version)",
+            "artist": "Mike Stern",
+            "mbid": "",
+            "graph_raw": 0.027106023202373437,
+            "evidence": [],
+            "graph_score": 0.8620174526916169,
+            "review_relevance": 0.0,
+            "score": 0.8620174526916169,
+            "review_signal": 0.8620174526916169,
+            "review_scope": [],
+            "rank": 8,
+            "connections": [
+              {
+                "entities": [
+                  "Miles Davis",
+                  "Jigsaw (LP Version)"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRRCOZQ128E07871FA",
+            "track_id": "TRRCOZQ128E07871FA",
+            "title": "Four Shades (LP Version)",
+            "artist": "Mike Stern",
+            "mbid": "",
+            "graph_raw": 0.027106023202373437,
+            "evidence": [],
+            "graph_score": 0.8620174526916169,
+            "review_relevance": 0.0,
+            "score": 0.8620174526916169,
+            "review_signal": 0.8620174526916169,
+            "review_scope": [],
+            "rank": 9,
+            "connections": [
+              {
+                "entities": [
+                  "Miles Davis",
+                  "Four Shades (LP Version)"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRRZPGQ12903CC098D",
+            "track_id": "TRRZPGQ12903CC098D",
+            "title": "Lost Time (LP Version)",
+            "artist": "Mike Stern",
+            "mbid": "",
+            "graph_raw": 0.027106023202373437,
+            "evidence": [],
+            "graph_score": 0.8620174526916169,
+            "review_relevance": 0.0,
+            "score": 0.8620174526916169,
+            "review_signal": 0.8620174526916169,
+            "review_scope": [],
+            "rank": 10,
+            "connections": [
+              {
+                "entities": [
+                  "Miles Davis",
+                  "Lost Time (LP Version)"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          }
+        ],
+        "seeds": [
+          {
+            "id": 24492,
+            "uri": "https://example.org/musica/Artista/38e82a3d-4e11-4e0b-92d5-6b3a3f93f276",
+            "name": "Miles Davis"
+          }
+        ],
+        "preference": "jazz trumpet",
+        "retrieval_query": "jazz trumpet",
+        "candidate_count": 100,
+        "parameters": {
+          "algorithm": "Personalized PageRank",
+          "damping": 0.85,
+          "iterations": 50,
+          "graph_weight": 0.8,
+          "review_weight": 0.2,
+          "review_text_weight": 0.75,
+          "review_rating_weight": 0.25
+        },
+        "review_coverage_in_candidates": 1
+      }
+    },
+    {
+      "scenario": "The Beatles",
+      "preference": "melody guitar",
+      "seconds": 0.306,
+      "returned": 10,
+      "reviewed_results": 4,
+      "unique_artists": 4,
+      "reviewed_candidates": 4,
+      "order_changes_within_final_list": 4,
+      "result": {
+        "results": [
+          {
+            "uri": "https://example.org/musica/Grabacion/TRAHSSO128EF347345",
+            "track_id": "TRAHSSO128EF347345",
+            "title": "Derek Taylor - Introduction",
+            "artist": "The Beatles",
+            "mbid": "",
+            "graph_raw": 0.028153268739093632,
+            "evidence": [],
+            "graph_score": 1.0,
+            "review_relevance": 0.0,
+            "score": 1.0,
+            "review_signal": 1.0,
+            "review_scope": [],
+            "rank": 1,
+            "connections": [
+              {
+                "entities": [
+                  "The Beatles",
+                  "Derek Taylor - Introduction"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRJRPKT12903CC56C7",
+            "track_id": "TRJRPKT12903CC56C7",
+            "title": "Italian TV Interview June 1965",
+            "artist": "The Beatles",
+            "mbid": "",
+            "graph_raw": 0.02815277746752093,
+            "evidence": [],
+            "graph_score": 0.9999825501053801,
+            "review_relevance": 0.0,
+            "score": 0.9999825501053801,
+            "review_signal": 0.9999825501053801,
+            "review_scope": [],
+            "rank": 2,
+            "connections": [
+              {
+                "entities": [
+                  "The Beatles",
+                  "Italian TV Interview June 1965"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRLUZSC12903CC56DE",
+            "track_id": "TRLUZSC12903CC56DE",
+            "title": "Ringo's Arrival in Sydney To Garvin Rutherford",
+            "artist": "The Beatles",
+            "mbid": "",
+            "graph_raw": 0.02815277746752093,
+            "evidence": [],
+            "graph_score": 0.9999825501053801,
+            "review_relevance": 0.0,
+            "score": 0.9999825501053801,
+            "review_signal": 0.9999825501053801,
+            "review_scope": [],
+            "rank": 3,
+            "connections": [
+              {
+                "entities": [
+                  "The Beatles",
+                  "Ringo's Arrival in Sydney To Garvin Rutherford"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRRXWUA12903CC56CF",
+            "track_id": "TRRXWUA12903CC56CF",
+            "title": "John Lennon on Religion",
+            "artist": "The Beatles",
+            "mbid": "",
+            "graph_raw": 0.02815277746752093,
+            "evidence": [],
+            "graph_score": 0.9999825501053801,
+            "review_relevance": 0.0,
+            "score": 0.9999825501053801,
+            "review_signal": 0.9999825501053801,
+            "review_scope": [],
+            "rank": 4,
+            "connections": [
+              {
+                "entities": [
+                  "The Beatles",
+                  "John Lennon on Religion"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRTACTA12903CC56D7",
+            "track_id": "TRTACTA12903CC56D7",
+            "title": "Paul and John on Landing in Australia from Hong Kong To DJ John Edwards",
+            "artist": "The Beatles",
+            "mbid": "",
+            "graph_raw": 0.02815277746752093,
+            "evidence": [],
+            "graph_score": 0.9999825501053801,
+            "review_relevance": 0.0,
+            "score": 0.9999825501053801,
+            "review_signal": 0.9999825501053801,
+            "review_scope": [],
+            "rank": 5,
+            "connections": [
+              {
+                "entities": [
+                  "The Beatles",
+                  "Paul and John on Landing in Australia from Hong Kong To DJ John Edwards"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRVRCJU12903CC56C0",
+            "track_id": "TRVRCJU12903CC56C0",
+            "title": "Sydney Press Conference June 1964",
+            "artist": "The Beatles",
+            "mbid": "",
+            "graph_raw": 0.02815277746752093,
+            "evidence": [],
+            "graph_score": 0.9999825501053801,
+            "review_relevance": 0.0,
+            "score": 0.9999825501053801,
+            "review_signal": 0.9999825501053801,
+            "review_scope": [],
+            "rank": 6,
+            "connections": [
+              {
+                "entities": [
+                  "The Beatles",
+                  "Sydney Press Conference June 1964"
+                ],
+                "relationships": [
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRBQHJT128F4269870",
+            "track_id": "TRBQHJT128F4269870",
+            "title": "Smoke On The Water (Live In London)",
+            "artist": "Deep Purple",
+            "mbid": "",
+            "graph_raw": 9.239145648822052e-05,
+            "evidence": [
+              {
+                "id": "83f7848a-a39f-4a2f-be5a-66630fd0184d:0",
+                "review_id": "83f7848a-a39f-4a2f-be5a-66630fd0184d",
+                "text": "Deep Purple were perhaps one of the biggest bands in the Rock Universe in the early seventies, if not one of its very heaviest. Their early incarnation and classic line-up of Ritchie Blackmore, Ian Paice, Jon Lord, Roger Glover and Ian Gillan had built up a formidable reputation with albums *Machine Head *and *In Rock*, featuring such air-guitar staples as \"Smoke On The Water\", \"Hush\" and \"Black Night\". However, by 1974 the third line-up of the band seen Gillan and Glover quit due to bad feeling and general rock'n'roll exhaustion the year before, and replaced by David Coverdale (later of Whitesnake) and bassist Glenn Hughes. This live album recorded at the Gaumont State in Kilburn (now a Grade 2-listed bingo hall!) – Recorded for radio - is the only document of that line-up, and now finally makes its way onto CD. Of course, live albums always strange affairs and very rarely appeal past hardened fans, who themselves would be hard pushed to say they'd play them more than a handful of times, but as an archive release and a revealing",
+                "bm25": 1.7061337868691322,
+                "entity_type": "release_group",
+                "entity_id": "2463baa4-d25a-3fa6-9886-4c79c5d07bdf",
+                "entity_title": "Live in London",
+                "url": "https://critiquebrainz.org/review/83f7848a-a39f-4a2f-be5a-66630fd0184d",
+                "author": "Ian Wade",
+                "rating": null,
+                "license": "CC BY-NC-SA 3.0",
+                "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+              }
+            ],
+            "graph_score": 0.0032817310609451803,
+            "review_relevance": 1.0,
+            "score": 0.17762538484875617,
+            "review_signal": 0.875,
+            "review_scope": [
+              "release_group"
+            ],
+            "rank": 7,
+            "connections": [
+              {
+                "entities": [
+                  "The Beatles",
+                  "classic rock",
+                  "Deep Purple",
+                  "Smoke On The Water (Live In London)"
+                ],
+                "relationships": [
+                  "R_GENRE",
+                  "R_GENRE",
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRXXLMU128F429892E",
+            "track_id": "TRXXLMU128F429892E",
+            "title": "Hots On For Nowhere  (Album Version)",
+            "artist": "Led Zeppelin",
+            "mbid": "",
+            "graph_raw": 9.348498957770725e-05,
+            "evidence": [
+              {
+                "id": "0a1289a5-a949-4ff7-8f47-e16760851680:0",
+                "review_id": "0a1289a5-a949-4ff7-8f47-e16760851680",
+                "text": "I would have this album in my top four or five best Zeppelin albums,apart from Candy Store Rock which i not big fan the rest of the tracks are really good .",
+                "bm25": 0.0,
+                "entity_type": "release_group",
+                "entity_id": "42f8acce-90fc-3471-a4cd-ace1ab816276",
+                "entity_title": "Presence",
+                "url": "https://critiquebrainz.org/review/0a1289a5-a949-4ff7-8f47-e16760851680",
+                "author": "Smith (",
+                "rating": 5,
+                "license": "CC BY-NC-SA 3.0",
+                "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+              }
+            ],
+            "graph_score": 0.0033205731968129863,
+            "review_relevance": 0.0,
+            "score": 0.052656458557450395,
+            "review_signal": 0.25,
+            "review_scope": [
+              "release_group"
+            ],
+            "rank": 8,
+            "connections": [
+              {
+                "entities": [
+                  "The Beatles",
+                  "rock",
+                  "Led Zeppelin",
+                  "Hots On For Nowhere  (Album Version)"
+                ],
+                "relationships": [
+                  "R_GENRE",
+                  "R_GENRE",
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRGBEFP128F9355CF5",
+            "track_id": "TRGBEFP128F9355CF5",
+            "title": "Nod Your Head",
+            "artist": "Paul McCartney",
+            "mbid": "5162d378-44f4-47fb-a66d-6b1c17d431c8",
+            "graph_raw": 0.00013924934161840225,
+            "evidence": [
+              {
+                "id": "b9b1a0e0-fe7e-4fc9-a8e0-bf6efdb548e7:0",
+                "review_id": "b9b1a0e0-fe7e-4fc9-a8e0-bf6efdb548e7",
+                "text": "Started before and completed after the downbeat-yet-still-satisfying *Chaos And Creation In The Backyard*, *Memory Almost Full *is a perfect capture of Paul McCartney, the pop star. With a huge sweep of his musical past at his fingertips and fully aware that he is the most newsworthy he's been for years, McCartney returns with the first album in his career for a company other than EMI. The fact that we're talking Hear Music, the label of Starbucks, as his main partner almost takes music full circle right back to the coffee bars that were all so much the rage in Macca's youth. But this is no skiffle record; but there's certainly a whiff of straightforward, direct pop with the unabashed wistfulness of its predecessor left to one side. This is his first album that marries the globe-trotting crowd-pleasing McCartney of late with his huge, adoring live audience as opposed to the dark stuff of *Driving Rain *and *Chaos*. But then, let's be frank, it has been something of a tumultuous decade for the old boy. What we have is clean, clear,",
+                "bm25": 0.0,
+                "entity_type": "release_group",
+                "entity_id": "ceabc566-03bb-3d94-bc0d-cf4e2e707041",
+                "entity_title": "Memory Almost Full",
+                "url": "https://critiquebrainz.org/review/b9b1a0e0-fe7e-4fc9-a8e0-bf6efdb548e7",
+                "author": "Daryl Easlea",
+                "rating": null,
+                "license": "CC BY-NC-SA 3.0",
+                "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+              }
+            ],
+            "graph_score": 0.004946116307448186,
+            "review_relevance": 0.0,
+            "score": 0.02895689304595855,
+            "review_signal": 0.125,
+            "review_scope": [
+              "release_group"
+            ],
+            "rank": 9,
+            "connections": [
+              {
+                "entities": [
+                  "The Beatles",
+                  "Derek Taylor - Introduction",
+                  "Rock",
+                  "Nod Your Head"
+                ],
+                "relationships": [
+                  "R_ARTIST",
+                  "R_GENRE",
+                  "R_GENRE"
+                ]
+              }
+            ]
+          },
+          {
+            "uri": "https://example.org/musica/Grabacion/TRQOSNU128F42776FB",
+            "track_id": "TRQOSNU128F42776FB",
+            "title": "Celebration Day (Album Version)",
+            "artist": "Led Zeppelin",
+            "mbid": "",
+            "graph_raw": 9.348498957770725e-05,
+            "evidence": [
+              {
+                "id": "3e9ddeeb-55c5-463c-9a8f-fc6531b798ed:0",
+                "review_id": "3e9ddeeb-55c5-463c-9a8f-fc6531b798ed",
+                "text": "Although Led Zeppelin's much-maligned third album remains divisive to this day, it's now widely accepted that it was not, after all, the product of some collective brain fade or bizarre schizophrenic episode within the band. The persistent perception of it as an acoustic album is also an inaccurate and oversimplified view. But it's easy to understand how misconceptions could arise, especially when it was first released. The sense of anticipation surrounding Led Zeppelin III was simply enormous. The success of their first two albums ([I](http://www.bbc.co.uk/music/reviews/3pvh), [II](http://www.bbc.co.uk/music/reviews/hxhj)) had transformed Zep into the biggest band in the world. It's hardly surprising, then, that their decision to radically change tack would cause confusion and consternation. Where I and II were blues-rock workouts with acoustic and folk embellishments, III was essentially the opposite. The embellishments and embroidery became the central focus. Much of the album was written at a remote cottage in Snowdonia called Bron-Yr-Aur while guitarist Jimmy Page and vocalist Robert Plant recuperated following an extensive US tour. The cottage had no electricity which encouraged the pair to explore the band's mellower, pastoral",
+                "bm25": 0.0,
+                "entity_type": "release_group",
+                "entity_id": "53f80f76-f8af-3558-bfd5-e7221e055c75",
+                "entity_title": "Led Zeppelin III",
+                "url": "https://critiquebrainz.org/review/3e9ddeeb-55c5-463c-9a8f-fc6531b798ed",
+                "author": "Greg Moffitt",
+                "rating": null,
+                "license": "CC BY-NC-SA 3.0",
+                "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+              }
+            ],
+            "graph_score": 0.0033205731968129863,
+            "review_relevance": 0.0,
+            "score": 0.02765645855745039,
+            "review_signal": 0.125,
+            "review_scope": [
+              "release_group"
+            ],
+            "rank": 10,
+            "connections": [
+              {
+                "entities": [
+                  "The Beatles",
+                  "rock",
+                  "Led Zeppelin",
+                  "Celebration Day (Album Version)"
+                ],
+                "relationships": [
+                  "R_GENRE",
+                  "R_GENRE",
+                  "R_ARTIST"
+                ]
+              }
+            ]
+          }
+        ],
+        "seeds": [
+          {
+            "id": 35360,
+            "uri": "https://example.org/musica/Artista/b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d",
+            "name": "The Beatles"
+          }
+        ],
+        "preference": "melody guitar",
+        "retrieval_query": "melody guitar",
+        "candidate_count": 100,
+        "parameters": {
+          "algorithm": "Personalized PageRank",
+          "damping": 0.85,
+          "iterations": 50,
+          "graph_weight": 0.8,
+          "review_weight": 0.2,
+          "review_text_weight": 0.75,
+          "review_rating_weight": 0.25
+        },
+        "review_coverage_in_candidates": 4
+      }
+    }
+  ],
+  "multiple_preferences": {
+    "results": [
+      {
+        "uri": "https://example.org/musica/Grabacion/TRESQGX12903D085A0",
+        "track_id": "TRESQGX12903D085A0",
+        "title": "Last One Down",
+        "artist": "Mike Stern",
+        "mbid": "c296ab48-a5a5-4b1a-98e8-e753bad32f34",
+        "graph_raw": 0.03144486863325131,
+        "evidence": [],
+        "graph_score": 1.0,
+        "review_relevance": 0.0,
+        "score": 1.0,
+        "review_signal": 1.0,
+        "review_scope": [],
+        "rank": 1,
+        "connections": [
+          {
+            "entities": [
+              "Miles Davis",
+              "Last One Down"
+            ],
+            "relationships": [
+              "R_ARTIST"
+            ]
+          },
+          {
+            "entities": [
+              "Sulk",
+              "Rock",
+              "Visions",
+              "Jazz",
+              "Last One Down"
+            ],
+            "relationships": [
+              "R_GENRE",
+              "R_GENRE",
+              "R_GENRE",
+              "R_GENRE"
+            ]
+          }
+        ]
+      },
+      {
+        "uri": "https://example.org/musica/Grabacion/TRZOZFQ12903D08569",
+        "track_id": "TRZOZFQ12903D08569",
+        "title": "Chatter",
+        "artist": "Mike Stern",
+        "mbid": "85d9afe6-8dae-4e9a-959a-b4abe38f4cf9",
+        "graph_raw": 0.03144486863325131,
+        "evidence": [],
+        "graph_score": 1.0,
+        "review_relevance": 0.0,
+        "score": 1.0,
+        "review_signal": 1.0,
+        "review_scope": [],
+        "rank": 2,
+        "connections": [
+          {
+            "entities": [
+              "Miles Davis",
+              "Chatter"
+            ],
+            "relationships": [
+              "R_ARTIST"
+            ]
+          },
+          {
+            "entities": [
+              "Sulk",
+              "Rock",
+              "Visions",
+              "Jazz",
+              "Chatter"
+            ],
+            "relationships": [
+              "R_GENRE",
+              "R_GENRE",
+              "R_GENRE",
+              "R_GENRE"
+            ]
+          }
+        ]
+      },
+      {
+        "uri": "https://example.org/musica/Grabacion/TRXXUCX128F9348057",
+        "track_id": "TRXXUCX128F9348057",
+        "title": "That's All It Is",
+        "artist": "Mike Stern",
+        "mbid": "62e9f194-4035-4128-aaac-f692c532d414",
+        "graph_raw": 0.031439412640184766,
+        "evidence": [],
+        "graph_score": 0.9998264901936725,
+        "review_relevance": 0.0,
+        "score": 0.9998264901936725,
+        "review_signal": 0.9998264901936725,
+        "review_scope": [],
+        "rank": 3,
+        "connections": [
+          {
+            "entities": [
+              "Miles Davis",
+              "That's All It Is"
+            ],
+            "relationships": [
+              "R_ARTIST"
+            ]
+          },
+          {
+            "entities": [
+              "Sulk",
+              "Rock",
+              "Visions",
+              "Jazz",
+              "That's All It Is"
+            ],
+            "relationships": [
+              "R_GENRE",
+              "R_GENRE",
+              "R_GENRE",
+              "R_GENRE"
+            ]
+          }
+        ]
+      },
+      {
+        "uri": "https://example.org/musica/Grabacion/TRBXNKT128F92F3C74",
+        "track_id": "TRBXNKT128F92F3C74",
+        "title": "Fat Time",
+        "artist": "Miles Davis",
+        "mbid": "",
+        "graph_raw": 0.02711246907941924,
+        "evidence": [],
+        "graph_score": 0.8622223675232408,
+        "review_relevance": 0.0,
+        "score": 0.8622223675232408,
+        "review_signal": 0.8622223675232408,
+        "review_scope": [],
+        "rank": 4,
+        "connections": [
+          {
+            "entities": [
+              "Miles Davis",
+              "Fat Time"
+            ],
+            "relationships": [
+              "R_ARTIST"
+            ]
+          },
+          {
+            "entities": [
+              "Sulk",
+              "Rock",
+              "Visions",
+              "Jazz",
+              "Fat Time"
+            ],
+            "relationships": [
+              "R_GENRE",
+              "R_GENRE",
+              "R_GENRE",
+              "R_GENRE"
+            ]
+          }
+        ]
+      },
+      {
+        "uri": "https://example.org/musica/Grabacion/TRCZHGC12903D07209",
+        "track_id": "TRCZHGC12903D07209",
+        "title": "The Vine  (LP Version)",
+        "artist": "Mike Stern",
+        "mbid": "",
+        "graph_raw": 0.027106023467599973,
+        "evidence": [],
+        "graph_score": 0.8620173861669996,
+        "review_relevance": 0.0,
+        "score": 0.8620173861669996,
+        "review_signal": 0.8620173861669996,
+        "review_scope": [],
+        "rank": 5,
+        "connections": [
+          {
+            "entities": [
+              "Miles Davis",
+              "The Vine  (LP Version)"
+            ],
+            "relationships": [
+              "R_ARTIST"
+            ]
+          },
+          {
+            "entities": [
+              "Sulk",
+              "Rock",
+              "A Fine_ Fine Boy",
+              "Darlene Love",
+              "jazz",
+              "Miles Davis",
+              "The Vine  (LP Version)"
+            ],
+            "relationships": [
+              "R_GENRE",
+              "R_GENRE",
+              "R_ARTIST",
+              "R_GENRE",
+              "R_GENRE",
+              "R_ARTIST"
+            ]
+          }
+        ]
+      }
+    ],
+    "seeds": [
+      {
+        "id": 39703,
+        "uri": "https://example.org/musica/Grabacion/TRGCCDP128E0781B21",
+        "name": "Sulk"
+      },
+      {
+        "id": 24492,
+        "uri": "https://example.org/musica/Artista/38e82a3d-4e11-4e0b-92d5-6b3a3f93f276",
+        "name": "Miles Davis"
+      }
+    ],
+    "preference": "guitar trumpet",
+    "retrieval_query": "guitar trumpet",
+    "candidate_count": 100,
+    "parameters": {
+      "algorithm": "Personalized PageRank",
+      "damping": 0.85,
+      "iterations": 50,
+      "graph_weight": 0.8,
+      "review_weight": 0.2,
+      "review_text_weight": 0.75,
+      "review_rating_weight": 0.25
+    },
+    "review_coverage_in_candidates": 8
+  },
+  "scope": "Functional scenarios and evidence checks; no ground-truth relevance labels or statistical quality claims."
+}

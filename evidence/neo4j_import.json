@@ -1,0 +1,59 @@
+{
+  "versions": [
+    {
+      "name": "Neo4j Kernel",
+      "versions": [
+        "5.26.32"
+      ]
+    },
+    {
+      "gds": "2.13.2"
+    }
+  ],
+  "imports": [
+    {
+      "file": "ontology.ttl",
+      "seconds": 0.16,
+      "result": [
+        {
+          "terminationStatus": "OK",
+          "triplesLoaded": 466,
+          "triplesParsed": 466,
+          "namespaces": {
+            "owl": "http://www.w3.org/2002/07/owl#",
+            "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+            "mus": "https://example.org/musica/",
+            "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+          },
+          "extraInfo": "",
+          "callParams": {
+            "singleTx": false,
+            "commitSize": 10000
+          }
+        }
+      ]
+    },
+    {
+      "file": "output/etapa2/instances.ttl",
+      "seconds": 130.71,
+      "result": [
+        {
+          "terminationStatus": "OK",
+          "triplesLoaded": 8128035,
+          "triplesParsed": 8128035,
+          "namespaces": {
+            "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+            "owl": "http://www.w3.org/2002/07/owl#",
+            "mus": "https://example.org/musica/",
+            "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+          },
+          "extraInfo": "",
+          "callParams": {
+            "singleTx": false,
+            "commitSize": 10000
+          }
+        }
+      ]
+    }
+  ]
+}

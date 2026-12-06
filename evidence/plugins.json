@@ -1,0 +1,12 @@
+[
+  {
+    "file": "neosemantics-5.26.0.jar",
+    "url": "https://github.com/neo4j-labs/neosemantics/releases/download/5.26.0/neosemantics-5.26.0.jar",
+    "sha256": "509bec192befce6224a7e3bf78a0e6b74aeb8bf61eb7a1e009b7b62e0737900b"
+  },
+  {
+    "file": "neo4j-graph-data-science-2.13.2.jar",
+    "url": "https://github.com/neo4j/graph-data-science/releases/download/2.13.2/neo4j-graph-data-science-2.13.2.jar",
+    "sha256": "edb7ce2ae1642449073ed2fd72b8438ce312fefee0b3ae04dbb0854eaecbd16f"
+  }
+]

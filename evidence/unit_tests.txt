@@ -1,0 +1,13 @@
+test_album_evidence_remains_album_evidence (test_recommendation.RetrievalTests.test_album_evidence_remains_album_evidence) ... ok
+test_chunks_retain_review_and_do_not_duplicate_votes (test_recommendation.RetrievalTests.test_chunks_retain_review_and_do_not_duplicate_votes) ... ok
+test_missing_rating_is_neutral (test_recommendation.RetrievalTests.test_missing_rating_is_neutral) ... ok
+test_missing_reviews_fall_back_to_graph (test_recommendation.RetrievalTests.test_missing_reviews_fall_back_to_graph) ... ok
+test_rating_changes_only_rating_component (test_recommendation.RetrievalTests.test_rating_changes_only_rating_component) ... ok
+test_retrieval_never_crosses_recording_identity (test_recommendation.RetrievalTests.test_retrieval_never_crosses_recording_identity) ... ok
+test_text_relevance_changes_score_without_claiming_sentiment (test_recommendation.RetrievalTests.test_text_relevance_changes_score_without_claiming_sentiment) ... ok
+test_unknown_song_and_empty_corpus (test_recommendation.RetrievalTests.test_unknown_song_and_empty_corpus) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

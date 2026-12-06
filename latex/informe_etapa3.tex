@@ -19,7 +19,8 @@
 \makeatletter
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2ex plus -.5ex minus -.2ex}{.8ex plus .2ex}{\normalfont\normalsize\bfseries}}
 \makeatother
-\usepackage{graphicx}
+\usepackage{graphicx,tikz}
+\usetikzlibrary{arrows.meta}
 
 
 \begin{document}
@@ -37,21 +38,7 @@
 El sistema recibe de una a cinco canciones o artistas y una preferencia textual opcional. Neo4j conserva el conocimiento de la etapa 2; una proyección musical alimenta Personalized PageRank. Los candidatos se reordenan con evidencia de reseñas. Una interfaz local permite consultar el Top-K y solicitar explicaciones generadas con fuentes.
 
 
-\begin{tabularx}{\textwidth}{@{}YY@{}}\toprule
-
-\textbf{Etapa} & \textbf{Responsabilidad}\\\midrule
-
-Entrada & Ontología + instancias Turtle; correspondencias MusicBrainz verificadas.\\
-
-Neo4j + GDS & Almacén persistente, proyección musical, candidatos mediante PageRank personalizado.\\
-
-Reseñas + BM25 & Corpus atribuido, fragmentos y recuperación por preferencia dentro de candidatos.\\
-
-Ranking + interfaz & Puntaje reproducible, Top-K, conexiones, reseñas y explicación bajo solicitud.\\
-
-Generación & OpenAI Responses API; únicamente redacta desde evidencia recuperada.\\
-
-\bottomrule\end{tabularx}\par
+\input{figures/arquitectura.tex}
 
 Se verificaron SHA-256 y tamaños de los 167 archivos del paquete previo (2,29 GB descomprimidos). Se importaron 466 triples de esquema y 8.128.035 triples serializados de instancias, incluyendo repeticiones. La etapa 2 reporta 7.606.648 triples distintos de instancias; ambos conteos describen unidades diferentes.
 
@@ -103,6 +90,8 @@ La falta de reseñas se considera ausencia de evidencia, no rechazo. La interfaz
 \newpage
 
 \section{Personalized PageRank}
+
+\input{figures/ontologia_grafo.tex}
 
 Se construye una proyección derivada de entidades musicales, excluyendo esquema, capturas y decisiones de reconciliación. Los nodos intermedios de crédito y asignación de género se atraviesan para obtener conexiones útiles. Se conservan sus relaciones originales y sus fuentes en el almacén.
 

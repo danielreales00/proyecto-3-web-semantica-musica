@@ -3,8 +3,8 @@
   "report_pages": 5,
   "artifacts": {
     "informe_etapa3.pdf": {
-      "bytes": 242352,
-      "sha256": "12f5cc70690af4e7803e88247ca6ec40cc3d748228553e70ca21998d478325bd"
+      "bytes": 239055,
+      "sha256": "86667e430edf8677490a9e3059b23bd3a942e45b6964e8dd966cf7bb8245048c"
     },
     "demo_etapa3.mp4": {
       "bytes": 1791908,

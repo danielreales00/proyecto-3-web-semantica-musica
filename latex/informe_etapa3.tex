@@ -61,7 +61,7 @@ El grafo describe cómo se relacionan las canciones, pero esas conexiones no ind
 
 Las reseñas cumplen además una función en la explicación de los resultados. El componente RAG recupera pasajes relacionados con cada canción para que el generador pueda citar una opinión concreta. De este modo, la explicación combina la conexión musical encontrada en el grafo con comentarios cuyo autor y fuente se pueden consultar.
 
-Se eligió CritiqueBrainz porque publica reseñas asociadas a identificadores de MusicBrainz, los mismos que vinculan las entidades del catálogo. Se consultaron grabaciones y grupos de lanzamientos y se eliminaron los registros repetidos entre páginas. La tabla resume las reseñas únicas recuperadas y sus correspondencias. La paginación presentó repeticiones, por lo que estos conteos describen la captura obtenida y no un inventario completo del servicio.
+Se eligió CritiqueBrainz porque publica reseñas asociadas a identificadores de MusicBrainz, los mismos que vinculan las entidades del catálogo. Se consultaron grabaciones y grupos de lanzamientos y se eliminaron los registros repetidos entre páginas. La tabla resume las reseñas únicas recuperadas y sus correspondencias.
 
 
 \begin{tabularx}{\textwidth}{@{}YYYY@{}}\toprule
@@ -174,14 +174,6 @@ Las ocho pruebas nuevas comprobaron la recuperación y el cálculo del ranking. 
 La principal limitación es la cobertura de reseñas, que varía entre canciones y depende sobre todo de comentarios sobre álbumes. Además, BM25 requiere coincidencias de palabras, de modo que una reseña pertinente puede quedar fuera si expresa la preferencia con otros términos o en otro idioma. Estas restricciones afectan la información textual disponible para ordenar y explicar los resultados.
 
 La diversidad de las recomendaciones también depende de las preferencias iniciales. Una semilla de artista puede concentrar los resultados en su propio catálogo, como ocurre con Radiohead y All Saints en la tabla. El sistema reordena únicamente los 100 candidatos de PageRank y no incorpora un criterio adicional de diversidad.
-
-
-\subsection*{Reproducción y entregables}
-
-La entrega permite reconstruir el sistema a partir del código y los paquetes de datos publicados. El README describe la descarga con verificación SHA-256, el inicio de Neo4j, la carga de los RDF, la preparación de la proyección y la importación de reseñas. Después de esos pasos se inicia la interfaz que aparece en el video de demostración. La ejecución se verificó con aproximadamente 8 GB disponibles para Docker, con 3 GB de heap y 1 GB de caché de páginas para Neo4j.
-
-
-\textbf{Repositorio:} \url{https://github.com/danielreales00/proyecto-3-web-semantica-musica}\par \textbf{Evidencia:} evidence/graph\_validation.json, review\_coverage.json, evaluation.json y ui\_checks.json.
 
 
 \subsection*{Referencias}

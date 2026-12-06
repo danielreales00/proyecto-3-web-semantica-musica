@@ -35,27 +35,27 @@
 
 \section{Arquitectura e importación}
 
-El sistema recibe de una a cinco canciones o artistas y una preferencia textual opcional. Neo4j conserva el conocimiento de la etapa 2; una proyección musical alimenta Personalized PageRank. Los candidatos se reordenan con evidencia de reseñas. Una interfaz local permite consultar el Top-K y solicitar explicaciones generadas con fuentes.
+El sistema recomienda canciones a partir de las preferencias del usuario. Para ello, recibe entre una y cinco canciones o artistas y busca grabaciones relacionadas en el grafo de Neo4j. Después combina los resultados de PageRank con información de reseñas para ordenar las recomendaciones. La interfaz muestra la lista y permite solicitar una explicación de cada resultado.
 
 
 \input{figures/arquitectura.tex}
 
-Se verificaron SHA-256 y tamaños de los 167 archivos del paquete previo (2,29 GB descomprimidos). Se importaron 466 triples de esquema y 8.128.035 triples serializados de instancias, incluyendo repeticiones. La etapa 2 reporta 7.606.648 triples distintos de instancias; ambos conteos describen unidades diferentes.
+La importación partió de los 167 archivos de la etapa 2, cuyos tamaños y huellas SHA-256 se verificaron antes de la carga. El paquete contenía 466 triples de esquema y 8.128.035 triples de instancias, incluidas las repeticiones. Al eliminar esas repeticiones, la etapa 2 había registrado 7.606.648 triples distintos de instancias.
 
 
-Neo4j 5.26.32 Community usa neosemantics 5.26.0 y GDS 2.13.2. La importación conserva URI, multivalores y etiquetas con idioma; los axiomas OWL se preservan como datos, sin afirmar inferencia automática. Los archivos ya cargados se identifican por hash para evitar repetir su importación.
+El grafo se almacenó en Neo4j 5.26.32 Community mediante neosemantics 5.26.0. La carga conservó las URI, los valores múltiples y los idiomas de las etiquetas. También almacenó los axiomas OWL como datos, aunque Neo4j no los aplica para inferir nuevas relaciones. GDS 2.13.2 ejecuta el algoritmo de recomendación sobre una proyección de este grafo.
 
 
 \subsection*{Verificación del dominio}
 
-Las 19 clases coinciden con los conteos de etapa 2: 100.000 referencias de grabación, 48.592 artistas, 10.003 obras y 33.277 grupos de lanzamientos, entre otras. Hay 32.175 referencias reconciliadas con 32.140 MBID distintos. No se detectaron créditos ni asignaciones de género con cardinalidad exportada incorrecta. Los 39 tests previos pasan.
+Las consultas de verificación reprodujeron los conteos de las 19 clases de la etapa 2. Los resultados incluyeron 100.000 referencias de grabación, 48.592 artistas, 10.003 obras y 33.277 grupos de lanzamientos. También se conservaron las 32.175 correspondencias con 32.140 MBID distintos. Los controles de cardinalidad de créditos y géneros y las 39 pruebas previas finalizaron sin errores.
 
 
 \newpage
 
 \section{Integración de reseñas}
 
-Se consultó CritiqueBrainz por tipo recording y release\_group, restringiendo a reseñas con texto. Las respuestas se paginan en grupos de 50, con pausas, reintentos y caché. Se conservan URL de consulta, fecha, respuestas originales y hashes. La paginación devolvió IDs repetidos, que se deduplicaron; no se afirma un censo exhaustivo del servicio. La entrega incluye una captura congelada.
+Las reseñas se obtuvieron de CritiqueBrainz mediante consultas de grabaciones y grupos de lanzamientos. Se solicitaron registros con texto en páginas de 50 resultados y se eliminaron los identificadores repetidos entre páginas. Para reproducir la consulta, se guardaron las respuestas originales, sus fechas, sus URL y sus huellas SHA-256. La siguiente tabla describe los registros únicos de esa captura, cuya paginación no permite asegurar que se recuperaran todas las reseñas del servicio.
 
 
 \begin{tabularx}{\textwidth}{@{}YYYY@{}}\toprule
@@ -70,21 +70,21 @@ Unión &  & 1.375 & 2.188\\
 
 \bottomrule\end{tabularx}\par
 
-La cobertura total es 2.19\% de las 100.000 referencias. La cobertura directa de grabaciones es escasa; por eso se complementó con reseñas de grupos de lanzamientos, usando correspondencias únicas ya verificadas en las etapas anteriores. No se aceptaron coincidencias por título ni se inventaron reseñas.
+Las reseñas vinculadas cubren el 2,19\% de las 100.000 referencias de grabación. Solo una reseña coincidió directamente con una grabación del catálogo, por lo que se añadieron reseñas de sus grupos de lanzamientos. Estas asociaciones utilizan los MBID verificados en las etapas anteriores. El título de una canción, por sí solo, no se utiliza para establecer una correspondencia.
 
 
-Cada reseña conserva autor, ID, texto, idioma, calificación cuando existe, licencia y enlace. Reviewer-WROTE-Review representa la interacción. REVIEWS señala la entidad reseñada; EVIDENCE\_FOR enlaza candidatos y conserva scope=recording o release\_group. Una opinión de álbum nunca se afirma como opinión individual de cada canción.
+El grafo distingue la entidad reseñada de las canciones a las que la reseña aporta contexto. La relación \term{REVIEWS} identifica la grabación o el grupo de lanzamientos al que se refiere el autor. Por su parte, \term{EVIDENCE\_FOR} vincula la reseña con las canciones candidatas e indica si la asociación es directa o corresponde a un álbum. Cada registro conserva el autor, el texto, el idioma, la licencia, el enlace y la calificación disponible.
 
 
 \subsection*{Preparación y recuperación}
 
-Se generaron 3.402 fragmentos de hasta 180 palabras, con solapamiento de 30. BM25 usa k1=1,2 y b=0,75, normalización de acentos y stopwords de inglés/español. Se recuperan hasta dos reseñas distintas por candidato, sin contar varias ventanas de una reseña como votos independientes.
+La preparación del corpus produjo 3.402 fragmentos de hasta 180 palabras, con 30 palabras de solapamiento entre fragmentos consecutivos. Este tamaño permite recuperar pasajes concretos sin enviar reseñas completas al generador. Por cada candidato se seleccionan fragmentos de hasta dos reseñas distintas, de modo que varios pasajes de un mismo autor y reseña no se cuenten como opiniones independientes.
 
 
-La consulta de recuperación es la preferencia textual del usuario. Si falta, se usan géneros directos de las semillas, o sus nombres cuando no hay géneros disponibles. La búsqueda opera sobre el idioma original; no hay traducción automática. El corpus se almacena en Neo4j y se indexa localmente en memoria para BM25.
+BM25 busca los fragmentos que coinciden con la preferencia textual del usuario. Cuando este no escribe una preferencia, la consulta usa los géneros de las canciones o artistas seleccionados y, si no están disponibles, sus nombres. La búsqueda normaliza los acentos y elimina palabras frecuentes en español e inglés, con parámetros $k_1=1{,}2$ y $b=0{,}75$. Como no traduce las reseñas, la recuperación depende de las palabras presentes en el idioma original.
 
 
-La falta de reseñas se considera ausencia de evidencia, no rechazo. La interfaz separa la fuente textual, su alcance y su licencia, y mantiene recomendaciones basadas en el grafo cuando no hay texto asociado.
+Las canciones sin reseñas siguen disponibles para la recomendación mediante su puntaje en el grafo. La interfaz indica cuándo falta texto y, cuando lo hay, muestra su fuente, su licencia y la entidad reseñada. Así, el usuario puede distinguir una opinión sobre la grabación de un comentario sobre el álbum.
 
 
 \newpage
@@ -93,55 +93,58 @@ La falta de reseñas se considera ausencia de evidencia, no rechazo. La interfaz
 
 \input{figures/ontologia_grafo.tex}
 
-Se construye una proyección derivada de entidades musicales, excluyendo esquema, capturas y decisiones de reconciliación. Los nodos intermedios de crédito y asignación de género se atraviesan para obtener conexiones útiles. Se conservan sus relaciones originales y sus fuentes en el almacén.
+La proyección reúne los vínculos musicales de la tabla. Conserva las conexiones con obras y compositores y simplifica los caminos de créditos, géneros y lanzamientos. El esquema y la procedencia quedan fuera del cálculo, aunque permanecen en Neo4j.
 
 
-\begin{tabularx}{\textwidth}{@{}YYY@{}}\toprule
+\begin{tabularx}{\textwidth}{@{}p{3cm}Yp{1.2cm}@{}}\toprule
 
-\textbf{Relación derivada} & \textbf{Origen semántico} & \textbf{Peso}\\\midrule
+\textbf{Relación} & \textbf{Origen semántico} & \textbf{Peso}\\\midrule
 
 R\_ARTIST & Crédito explícito o artista suministrado & 2,0\\
 
-R\_WORK & Grabación interpreta una obra & 2,0\\
+R\_WORK & La grabación interpreta una obra & 2,0\\
 
-R\_COMPOSER & Artista compuso una obra & 1,5\\
+R\_COMPOSER & El artista compuso una obra & 1,5\\
 
-R\_GROUP & Grabación aparece en edición del grupo & 1,0\\
+R\_GROUP & La grabación aparece en una edición del grupo & 1,0\\
 
 R\_GENRE & Asignación de género en su vocabulario & 0,5\\
 
 \bottomrule\end{tabularx}\par
 
-La proyección reúne 99.965 identidades de grabación y 289.074 relaciones derivadas almacenadas. GDS las recorre en ambos sentidos. Se unifican únicamente referencias con el mismo MBID aceptado; las demás conservan track\_id. Ediciones repetidas no multiplican una conexión al grupo.
+La proyección contiene 99.965 identidades de grabación y 289.074 relaciones derivadas, que GDS recorre en ambos sentidos. Las referencias con un mismo MBID aceptado se reúnen en una identidad y las demás conservan su \term{track\_id}. Asimismo, las ediciones de un grupo de lanzamientos se reducen a una sola conexión para evitar que las reediciones aumenten su peso.
 
 
-Las semillas son las preferencias seleccionadas. PageRank usa damping=0,85, hasta 50 iteraciones, tolerancia=1e-6 y concurrencia=1. Produce afinidad por propagación a través del grafo. Se conservan hasta 100 grabaciones, excluyendo las semillas. Los pesos priorizan participantes y obras; los géneros amplios reciben menor peso. Son elecciones de ingeniería, no óptimos demostrados [1].
+PageRank parte de las canciones o artistas seleccionados como nodos semilla [1]. Se ejecuta con un factor de amortiguación de 0,85, un máximo de 50 iteraciones, una tolerancia de $10^{-6}$ y concurrencia de 1. El resultado permite escoger hasta 100 grabaciones candidatas y excluir las grabaciones usadas como semillas. Los pesos asignan mayor importancia a las obras y los participantes que a los géneros, que agrupan repertorios más amplios.
 
 
 \section{Puntaje final y Top-K}
 
-\textbf{G} = PageRank dividido por el máximo de candidatos. \textbf{T} = mejor BM25 del candidato dividido por el máximo entre candidatos; cero si no hay coincidencias. \textbf{A} = (calificación media recuperada - 1)/4; si falta, 0,5.\par \textbf{U = 0,75 T + 0,25 A}\par \textbf{S = 0,80 G + 0,20 U} cuando hay reseñas; \textbf{S = G} cuando faltan.
+El puntaje final combina la relación musical con la información de las reseñas. $G$ es el valor de PageRank dividido por el máximo entre los candidatos. $T$ es el mejor valor BM25 de la canción dividido por el máximo observado, o cero si no hay coincidencias. $A$ corresponde a la calificación media recuperada, normalizada como $(\mathrm{media}-1)/4$, con valor 0,5 cuando falta una calificación.
+
+\textbf{$U = 0{,}75T + 0{,}25A$}\par
+\textbf{$S = 0{,}80G + 0{,}20U$} para canciones con reseñas. En las demás, \textbf{$S = G$}.
 
 
-Se ordena por S descendente y URI ascendente para desempatar, devolviendo K entre 1 y 20. La señal textual mide pertinencia temática, no elogio; la calificación representa al reseñador, no al usuario actual. Los componentes se muestran en la interfaz. El peso 80/20 mantiene al grafo como señal principal y limita el efecto de evidencia escasa. Los puntajes no son probabilidades calibradas.
+La lista se ordena por $S$ de mayor a menor y devuelve entre 1 y 20 canciones. En caso de empate, se usa el orden ascendente de las URI. El peso de 0,80 mantiene al grafo como criterio principal y el de 0,20 limita la influencia de las reseñas, cuya cobertura es reducida. BM25 mide coincidencias temáticas y la calificación expresa la opinión del reseñador. Estos pesos no se ajustaron mediante una evaluación de preferencias.
 
 
 \newpage
 
 \section{Sistema de recomendación y RAG}
 
-La interfaz permite buscar títulos o artistas, combinar hasta cinco preferencias, añadir texto y elegir K. Cada solicitud ejecuta el algoritmo y ranking; no utiliza listas prefijadas. Los resultados muestran canción, artista, conexiones, alcance de reseñas y componentes del puntaje. La ausencia de evidencia o un error del generador no altera la clasificación.
+La interfaz permite configurar y consultar una recomendación. El usuario busca canciones o artistas, selecciona hasta cinco preferencias y elige cuántos resultados quiere recibir. Al enviar la consulta, el sistema calcula los candidatos y su orden. Cada resultado muestra la canción, el artista, las conexiones musicales y las reseñas que contribuyeron a su puntaje.
 
 
 \begin{center}\includegraphics[width=.95\textwidth,height=9cm,keepaspectratio]{../evidence/interface_desktop.png}\par\small Interfaz local para seleccionar preferencias y solicitar recomendaciones.\end{center}
 
-La explicación se solicita por canción. El contexto contiene la preferencia cuando hay coincidencia textual, la canción, hasta dos conexiones del grafo y dos pasajes recuperados. GPT-4.1 mini redacta una explicación breve en español mediante Responses API, con salida JSON y citas limitadas por esquema a los IDs suministrados. El modelo no selecciona candidatos ni calcula puntajes.
+La explicación de una canción se genera cuando el usuario la solicita. A través de Responses API, GPT-4.1 mini recibe el resultado, hasta dos conexiones del grafo y hasta dos pasajes recuperados. La preferencia textual se incluye solo cuando existe una coincidencia con las reseñas. Con estos datos, el modelo redacta una respuesta breve en español y devuelve las citas en un objeto JSON. Este uso de reseñas recuperadas toma como referencia el trabajo de Cheng et al. [2].
 
 
-El prompt trata las reseñas como datos, exige atribuir opiniones y distingue álbum de grabación. Una conexión visible no constituye por sí sola una descomposición causal de PageRank [3]. Se valida pertenencia de citas y se revisan ejemplos; esto no prueba automáticamente toda afirmación generada.
+Las instrucciones del generador delimitan lo que puede afirmar la explicación. Exigen atribuir las opiniones a sus autores, distinguir las reseñas de álbum de las de grabación y usar únicamente la información proporcionada. Además, aclaran que una conexión visible no explica por sí sola todo el puntaje de PageRank [3]. El sistema comprueba que las citas pertenezcan a los pasajes recuperados, aunque la corrección de cada afirmación requiere revisar el texto generado.
 
 
-Se cachea la explicación por hash de modelo, prompt y evidencia. El ranking permanece determinista; la generación puede variar ante cambios de modelo o datos. La clave API se configura localmente y no se distribuye. El diseño de recuperación se inspira en el uso de reseñas pertinentes para explicación [2], sin reproducir su modelo entrenado.
+Las explicaciones se guardan en una caché local para reutilizarlas cuando coinciden el modelo, las instrucciones y la evidencia. Si alguno de estos elementos cambia, se solicita una nueva respuesta con la clave API configurada en el equipo. La generación ocurre después de ordenar las canciones, por lo que un fallo del servicio no modifica la lista de recomendaciones.
 
 
 \newpage
@@ -152,30 +155,32 @@ Se cachea la explicación por hash de modelo, prompt y evidencia. El ranking per
 
 \textbf{Preferencia inicial} & \textbf{Tiempo (s)} & \textbf{Con reseña / 10} & \textbf{Artistas distintos}\\\midrule
 
-Radiohead & 0.562 & 6 & 1\\
+Radiohead & 0,562 & 6 & 1\\
 
-All Saints & 0.355 & 1 & 1\\
+All Saints & 0,355 & 1 & 1\\
 
-Miles Davis & 0.365 & 0 & 2\\
+Miles Davis & 0,365 & 0 & 2\\
 
-The Beatles & 0.306 & 4 & 4\\
+The Beatles & 0,306 & 4 & 4\\
 
 \bottomrule\end{tabularx}\par
 
-La mediana de estos cuatro escenarios fue 0.36 segundos en el equipo de prueba, sin incluir generación. Se repitieron las consultas y coincidieron URI y puntajes. Un quinto escenario combinó una grabación y otro artista; se comprobó exclusión de la semilla. Los IDs desconocidos se rechazan. Se verifican también duplicados por MBID, orden descendente y existencia de conexiones.
+El tiempo mediano de las cuatro consultas fue de 0,36 segundos en el equipo de prueba, sin contar la generación de explicaciones. Al repetirlas, se obtuvieron las mismas URI y los mismos puntajes. También se probó una consulta que combinaba una grabación y un artista, en la que se verificó la exclusión de la grabación seleccionada. En todos los casos se comprobó el orden de los resultados, la ausencia de MBID duplicados y la existencia de conexiones.
 
 
-Las ocho pruebas nuevas verifican aislamiento de reseñas entre canciones, alcance de álbum, fragmentación sin duplicar votos, corpus vacío, respaldo sin texto y contribuciones de ranking. Los controles Cypher verifican las clases y cardinalidades. Se probó la interfaz en escritorio y móvil y una explicación RAG real. Son comprobaciones funcionales; no se dispone de etiquetas para afirmar precisión o satisfacción poblacional.
+Las ocho pruebas nuevas comprobaron la recuperación y el cálculo del ranking. Cubrieron la separación de reseñas entre canciones, la distinción entre álbum y grabación, la fragmentación sin duplicar opiniones y el comportamiento sin texto o sin corpus. Estas pruebas se complementaron con consultas Cypher de clases y cardinalidades, revisión de la interfaz en escritorio y móvil y generación de una explicación real. Los resultados verifican el funcionamiento, pero no miden la satisfacción del usuario.
 
 
 \subsection*{Limitaciones observadas}
 
-La cobertura directa de reseñas de grabación es mínima. Las reseñas de álbum ofrecen contexto indirecto y la cobertura es desigual. BM25 requiere coincidencias léxicas y no traduce. Las semillas de artista pueden concentrar resultados en su catálogo; no se impuso diversidad artificial. Solo se reordenan los 100 candidatos del grafo. Los parámetros se documentan para reproducibilidad, sin búsqueda exhaustiva.
+La principal limitación es la cobertura de reseñas, que varía entre canciones y depende sobre todo de comentarios sobre álbumes. Además, BM25 requiere coincidencias de palabras, de modo que una reseña pertinente puede quedar fuera si expresa la preferencia con otros términos o en otro idioma. Estas restricciones afectan la información textual disponible para ordenar y explicar los resultados.
+
+La diversidad de las recomendaciones también depende de las preferencias iniciales. Una semilla de artista puede concentrar los resultados en su propio catálogo, como ocurre con Radiohead y All Saints en la tabla. El sistema reordena únicamente los 100 candidatos de PageRank y no incorpora un criterio adicional de diversidad.
 
 
 \subsection*{Reproducción y entregables}
 
-El repositorio público incluye código, README, parámetros, verificaciones y evidencia. Los paquetes de datos versionados se descargan con verificación SHA-256; no se guardan en Git. La secuencia es: descargar/verificar datos y plugins; iniciar Neo4j; importar RDF; preparar proyección; importar reseñas; iniciar la interfaz. El video muestra consultas reales y evidencia. Docker reserva 3 GB de heap y 1 GB de page cache; se usó un motor con aproximadamente 8 GB disponibles.
+La entrega permite reconstruir el sistema a partir del código y los paquetes de datos publicados. El README describe la descarga con verificación SHA-256, el inicio de Neo4j, la carga de los RDF, la preparación de la proyección y la importación de reseñas. Después de esos pasos se inicia la interfaz que aparece en el video de demostración. La ejecución se verificó con aproximadamente 8 GB disponibles para Docker, con 3 GB de heap y 1 GB de caché de páginas para Neo4j.
 
 
 \textbf{Repositorio:} \url{https://github.com/danielreales00/proyecto-3-web-semantica-musica}\par \textbf{Evidencia:} evidence/graph\_validation.json, review\_coverage.json, evaluation.json y ui\_checks.json.

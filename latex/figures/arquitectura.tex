@@ -6,25 +6,25 @@
  flow/.style={-{Latex[length=2mm]},semithick},
  lab/.style={font=\scriptsize,fill=white,inner sep=2pt,align=center}]
 \node[box] (ontology) at (0,0) {\textbf{Ontología (etapa 2)}\\Clases, propiedades\\y axiomas};
-\node[box] (instances) at (5.3,0) {\textbf{Instancias RDF}\\Grabaciones, artistas, obras\ldots};
+\node[box] (instances) at (5.3,0) {\textbf{Instancias RDF}\\Grabaciones, artistas y obras};
 \node[box] (reviews) at (10.6,0) {\textbf{CritiqueBrainz}\\Reseñas, autores\\y calificaciones};
-\node[box,minimum width=6.4cm] (neo) at (5.3,-1.85) {\textbf{Grafo persistente en Neo4j}\\Esquema + instancias + reseñas\\URI, relaciones y procedencia};
+\node[box,minimum width=6.4cm] (neo) at (5.3,-1.85) {\textbf{Grafo en Neo4j}\\Esquema + instancias + reseñas\\URI, relaciones y procedencia};
 \draw[flow] (ontology.south) |- node[lab,pos=.75,above]{n10s} (neo.west);
 \draw[flow] (instances) -- (neo);
 \draw[flow] (reviews.south) |- node[lab,pos=.75,above]{MBID} (neo.east);
-\node[box] (gds) at (0,-3.9) {\textbf{Proyección musical + GDS}\\Semillas: canciones o artistas\\PageRank: hasta 100 candidatos};
-\node[box] (bm25) at (10.6,-3.9) {\textbf{Corpus + BM25 local}\textsuperscript{*}\\Consulta: texto o contexto\\Pasajes y notas por candidato};
-\draw[flow] (gds.east) -- node[lab,above]{restringe a candidatos} (bm25.west);
+\node[box] (gds) at (0,-3.9) {\textbf{PageRank en GDS}\\Semillas: canciones o artistas\\PageRank: hasta 100 candidatos};
+\node[box] (bm25) at (10.6,-3.9) {\textbf{Búsqueda con BM25}\textsuperscript{*}\\Consulta: preferencia o géneros\\Pasajes y calificaciones};
+\draw[flow] (gds.east) -- node[lab,above]{canciones candidatas} (bm25.west);
 \draw[flow] (neo.south west) -- (gds.north);
 \draw[flow] (neo.south east) -- (bm25.north);
-\node[box,minimum width=6.4cm] (ranking) at (5.3,-5.75) {\textbf{Ranking reproducible}\\Grafo + texto + calificación\\Sin reseñas: puntaje del grafo};
+\node[box,minimum width=6.4cm] (ranking) at (5.3,-5.75) {\textbf{Cálculo del puntaje final}\\PageRank, BM25 y calificación\\Sin reseñas: puntaje del grafo};
 \draw[flow] (gds.south) -- (ranking.north west);
 \draw[flow] (bm25.south) -- (ranking.north east);
 \node[box] (ui) at (0,-7.5) {\textbf{Interfaz local}\quad Top-K\\Canciones, conexiones y fuentes};
-\node[box] (rag) at (10.6,-7.5) {\textbf{RAG bajo solicitud}\\Conexiones + pasajes\\$\rightarrow$ explicación};
+\node[box] (rag) at (10.6,-7.5) {\textbf{Explicación con RAG}\\Conexiones + pasajes\\$\rightarrow$ explicación};
 \draw[flow] (ranking.south west) -- (ui.north);
 \draw[flow] (ranking.south east) -- (rag.north);
 \draw[flow] (rag.west) -- node[lab,above]{explicación con citas} (ui.east);
 \end{tikzpicture}
-\par\small\textbf{Figura 1.} Del modelo semántico a la recomendación. El generador explica un resultado ya ordenado; no modifica el ranking. \textsuperscript{*}Neo4j y BM25 usan el mismo corpus congelado; BM25 se indexa desde su archivo JSON.
+\par\small\textbf{Figura 1.} Arquitectura del sistema de recomendación. PageRank selecciona los candidatos y las reseñas contribuyen a su orden. RAG explica los resultados cuando el usuario lo solicita. \textsuperscript{*}El corpus se guarda en Neo4j y en un archivo JSON, desde el cual se construye el índice BM25.
 \end{center}
